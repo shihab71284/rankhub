@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankPulse SaaSHub — SEO, GEO & AEO Command Center (Cloud Static Edition)</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14; --sidebar: #0b1120; --surface: #111827; --surface-2: #161f33;
+      --border: #1e293b; --border-hover: #334155; --text: #f8fafc; --muted: #94a3b8;
+      --primary: #6366f1; --primary-hover: #4f46e5; --sky: #38bdf8;
+      --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; min-height: 100vh; display: flex; }
+    .sidebar { width: 260px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 1.35rem 1rem; display: flex; flex-direction: column; justify-content: space-between; position: fixed; top: 0; bottom: 0; left: 0; }
+    .brand { display: flex; align-items: center; gap: 0.7rem; padding: 0.25rem 0.5rem 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.1rem; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 11px; overflow: hidden; box-shadow: 0 6px 18px rgba(16,185,129,0.25); }
+    .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.05rem; }
+    .brand-tier { font-size: 0.7rem; color: var(--emerald); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .nav-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .tab-btn { width: 100%; text-align: left; background: transparent; color: var(--muted); border: 1px solid transparent; padding: 0.65rem 0.85rem; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+    .tab-btn:hover { background: rgba(255,255,255,0.04); color: #fff; }
+    .tab-btn.active { background: rgba(99,102,241,0.14); color: #c7d2fe; border-color: rgba(99,102,241,0.35); }
+    .sidebar-foot { border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); margin-right: 6px; }
+    .main { margin-left: 260px; flex: 1; padding: 1.5rem 2rem 3rem; max-width: 1400px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .topbar h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; }
+    .sub { color: var(--muted); font-size: 0.86rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .kpi { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; margin-top: 0.25rem; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem; margin-bottom: 1rem; }
+    .card h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .badge { display: inline-block; padding: 0.22rem 0.6rem; border-radius: 999px; font-size: 0.73rem; font-weight: 600; border: 1px solid var(--border); margin-right: 0.35rem; margin-bottom: 0.35rem; }
+    .ok { color: var(--emerald); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
+    .warn { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 0.55rem 0.95rem; border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 0.84rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
+    .btn-green { background: var(--emerald); color: #042f2e; font-weight: 700; }
+    .btn-dark { background: #0b1120; border: 1px solid var(--border); color: #e2e8f0; }
+    .btn-red { background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.4); color: #fda4af; }
+    input, select, textarea { width: 100%; background: #0b1120; color: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 0.6rem 0.75rem; font-size: 0.88rem; margin-bottom: 0.75rem; font-family: inherit; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 0.3rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: #cbd5e1; background: #0b1120; font-size: 0.78rem; text-transform: uppercase; }
+    pre { background: #0b1120; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; overflow-x: auto; font-size: 0.82rem; color: #cbd5e1; white-space: pre-wrap; }
+    @media (max-width: 900px) { .sidebar { position: static; width: 100%; } body { flex-direction: column; } .main { margin-left: 0; padding: 1rem; } }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo"><img src="./logo.svg" alt="RankPulse Hub Logo" style="width:100%;height:100%;display:block;" /></div>
+        <div>
+          <div class="brand-title">RankPulse Hub</div>
+          <div class="brand-tier">GitHub Pages Edition</div>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <button class="tab-btn active" onclick="showTab('health', this)">&#127760; Client Websites</button>
+        <button class="tab-btn" onclick="showTab('outreach', this)">&#128231; Outreach CRM</button>
+        <button class="tab-btn" onclick="showTab('generator', this)">&#10024; GEO &amp; Schema Builder</button>
+        <button class="tab-btn" onclick="showTab('settings', this)">&#9881; White-Label Branding</button>
+      </nav>
+    </div>
+    <div class="sidebar-foot">
+      <div><span class="status-dot"></span>Browser Storage Synced</div>
+      <div style="margin-top:0.25rem;" id="agencySidebarName">Shikka &amp; VATX Digital Advisory</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>SEO, GEO &amp; AI Search Command Center</h1>
+        <div class="sub">Cloud Static Edition (GitHub Pages) &mdash; For live server-side HTTP crawling &amp; IndexNow, run <code>python server.py</code> locally or on Render.</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Client Websites</div><div class="kpi-val" id="kpiSites">0</div></div>
+      <div class="kpi"><div class="kpi-label">Outreach Pipeline</div><div class="kpi-val" id="kpiLeads">0</div></div>
+      <div class="kpi"><div class="kpi-label">GEO Checklist</div><div class="kpi-val" id="kpiCheck">0/10</div></div>
+    </div>
+
+    <section id="tab-health" class="panel active">
+      <div class="card">
+        <h2>+ Add Client Website</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <div><label>Client Name</label><input id="cName" placeholder="e.g. Acme Academy" /></div>
+          <div><label>Website URL</label><input id="cUrl" placeholder="https://example.com" /></div>
+          <div><label>Niche</label><input id="cNiche" placeholder="e.g. EdTech / Tax" /></div>
+        </div>
+        <button class="btn btn-green" onclick="addSite()">+ Add Website</button>
+      </div>
+      <div id="siteGrid" class="grid"></div>
+    </section>
+
+    <section id="tab-outreach" class="panel">
+      <div class="card">
+        <h2>Add Outreach Lead</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <div><label>Target Site</label><input id="oSite" placeholder="https://example.com" /></div>
+          <div><label>Contact</label><input id="oContact" placeholder="editor@example.com" /></div>
+          <div><label>Your Link</label><input id="oLink" placeholder="https://shikka.bd/study-abroad/" /></div>
+          <div><label>Pitch Notes</label><input id="oNotes" placeholder="Guest post topic..." /></div>
+        </div>
+        <button class="btn" onclick="addLead()">Add Lead</button>
+      </div>
+      <div class="card">
+        <h2>Outreach CRM</h2>
+        <table>
+          <thead><tr><th>Target</th><th>Contact</th><th>Link</th><th>Status</th><th>Pitch</th></tr></thead>
+          <tbody id="outreachBody"></tbody>
+        </table>
+      </div>
+      <div class="card" id="pitchCard" style="display:none;">
+        <h2>Generated Pitch</h2>
+        <pre id="pitchText"></pre>
+      </div>
+    </section>
+
+    <section id="tab-generator" class="panel">
+      <div class="card">
+        <h2>SEO / GEO / Schema.org / llms.txt Builder</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div><label>Website</label><select id="gSite"></select></div>
+          <div><label>Page Slug</label><input id="gSlug" placeholder="e.g. study-abroad" /></div>
+          <div><label>SEO Title</label><input id="gTitle" placeholder="Page Title" /></div>
+          <div><label>Meta Description</label><input id="gDesc" placeholder="150-160 char summary" /></div>
+          <div><label>FAQ Question</label><input id="gFaqQ" placeholder="Main question" /></div>
+          <div><label>FAQ Direct Answer</label><input id="gFaqA" placeholder="Concise answer" /></div>
+        </div>
+        <button class="btn" onclick="generateSeo()">Generate SEO/GEO Pack</button>
+      </div>
+      <div class="card" id="genOutput" style="display:none;">
+        <h2>HTML &lt;head&gt; + JSON-LD</h2>
+        <pre id="genHead"></pre>
+        <h2 style="margin-top:1rem;">sitemap.xml &lt;url&gt;</h2>
+        <pre id="genSitemap"></pre>
+        <h2 style="margin-top:1rem;">llms.txt Entry</h2>
+        <pre id="genLlms"></pre>
+      </div>
+      <div class="card">
+        <h2>GEO &amp; Schema Readiness Checklist (<span id="geoChecklistCount">0/10</span>)</h2>
+        <div id="geoChecklist"></div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="panel">
+      <div class="card">
+        <h2>White-Label Agency Settings</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div><label>Agency Name</label><input id="sName" /></div>
+          <div><label>Tagline</label><input id="sTagline" /></div>
+          <div><label>Email</label><input id="sEmail" /></div>
+        </div>
+        <button class="btn btn-green" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_SITES = [
+      { id: 'shikka', name: 'Shikka.bd', url: 'https://shikka.bd', niche: 'Education & Admission (BD)', score: 95 },
+      { id: 'vatx', name: 'VATX.BD', url: 'https://vatx.bd', niche: 'VAT, Tax & Salary Challan (BD)', score: 100 },
+      { id: 'gotax', name: 'GoTax.SI', url: 'https://gotax.si', niche: 'US IRS Notice Decoder (Global)', score: 100 },
+      { id: 'taxcalculator', name: 'TaxCalculator.bd', url: 'https://taxcalculator.bd', niche: 'Bangladesh Customs & TTI', score: 95 },
+      { id: 'exporter', name: 'Exporter.bd', url: 'https://exporter.bd', niche: 'B2B Export Directory & RFQ', score: 100 },
+      { id: 'psr', name: 'PSR.BD', url: 'https://psr.bd', niche: 'Tax Chamber & Income Tax Act 2023', score: 100 }
+    ];
+    const DEFAULT_LEADS = [
+      { site: 'https://eduacbd.com', contact: 'Editorial / Contact Page', link: 'https://shikka.bd/eligibility/one-subject-fail/', status: 'Ready to Send', notes: 'HSC 1 Subject Fail & NU/GST Admission' },
+      { site: 'https://collegevorti.com', contact: 'Editorial / Contact Page', link: 'https://shikka.bd/eligibility/', status: 'Ready to Send', notes: 'University Eligibility Calculator' },
+      { site: 'https://globalstar.com.bd', contact: 'Write For Us Form', link: 'https://shikka.bd/study-abroad/', status: 'Ready to Send', notes: 'Foreign Education & Scholarship Guide' },
+      { site: 'https://futurestartup.com', contact: 'Editorial Team', link: 'https://vatx.bd/tools/vat-calculator/', status: 'Ready to Send', notes: 'SME VAT & VDS Compliance' }
+    ];
+    const GEO_ITEMS = [
+      'robots.txt allows GPTBot, OAI-SearchBot, PerplexityBot',
+      'llms.txt exists at root with Markdown headings & links',
+      'Valid sitemap.xml submitted in Google Search Console & Bing',
+      'IndexNow key file present & pinged',
+      'Single primary <h1> and 300+ crawlable words',
+      'Canonical URL & Meta Description present',
+      'OpenGraph og:image & Twitter Card configured',
+      'Organization / LocalBusiness Schema.org JSON-LD',
+      'FAQPage / Article JSON-LD for direct AI answers',
+      'Mobile viewport meta & HTTPS 200 verified'
+    ];
+
+    let sites = JSON.parse(localStorage.getItem('rp_sites') || 'null') || DEFAULT_SITES;
+    let leads = JSON.parse(localStorage.getItem('rp_leads') || 'null') || DEFAULT_LEADS;
+    let checks = JSON.parse(localStorage.getItem('rp_checks') || '{}');
+    let agency = JSON.parse(localStorage.getItem('rp_agency') || 'null') || { name: 'Shikka & VATX Digital Advisory', tagline: 'SEO, GEO & AI Search Report', email: 'vatx.bd@gmail.com' };
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderAll() {
+      localStorage.setItem('rp_sites', JSON.stringify(sites));
+      localStorage.setItem('rp_leads', JSON.stringify(leads));
+      document.getElementById('kpiSites').innerText = sites.length;
+      document.getElementById('kpiLeads').innerText = leads.length;
+      document.getElementById('siteGrid').innerHTML = sites.map((s, i) => `
+        <div class="card">
+          <h2>${s.name} <span class="sub">(${s.url.replace('https://','')})</span></h2>
+          <p class="sub" style="margin-bottom:0.6rem;">${s.niche}</p>
+          <span class="badge ok">Score: ${s.score || 95}/100</span>
+          <div style="margin-top:0.75rem;display:flex;gap:0.5rem;">
+            <a class="btn btn-dark" href="${s.url}" target="_blank">Open Site</a>
+            <button class="btn btn-red" onclick="sites.splice(${i},1);renderAll();">Remove</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('gSite').innerHTML = sites.map(s => `<option value="${s.url}">${s.name}</option>`).join('');
+      document.getElementById('outreachBody').innerHTML = leads.map((l, i) => `
+        <tr>
+          <td><strong>${l.site}</strong><br><span class="sub">${l.notes}</span></td>
+          <td>${l.contact}</td>
+          <td><a href="${l.link}" target="_blank" style="color:var(--sky);">${l.link}</a></td>
+          <td><select onchange="leads[${i}].status=this.value;renderAll();" style="margin:0;padding:0.25rem;">${['Ready to Send','Sent','Accepted','Published'].map(st => `<option ${l.status===st?'selected':''}>${st}</option>`).join('')}</select></td>
+          <td><button class="btn btn-dark" onclick="showPitch(${i})">Pitch</button></td>
+        </tr>
+      `).join('');
+      renderChecklist();
+    }
+
+    function addSite() {
+      const name = document.getElementById('cName').value.trim();
+      const url = document.getElementById('cUrl').value.trim();
+      const niche = document.getElementById('cNiche').value.trim() || 'Client Website';
+      if (!url) return;
+      sites.push({ id: 's-' + Date.now(), name: name || url, url: url.startsWith('http') ? url : 'https://' + url, niche, score: 90 });
+      document.getElementById('cName').value = ''; document.getElementById('cUrl').value = ''; document.getElementById('cNiche').value = '';
+      renderAll();
+    }
+
+    function addLead() {
+      leads.unshift({
+        site: document.getElementById('oSite').value,
+        contact: document.getElementById('oContact').value,
+        link: document.getElementById('oLink').value,
+        notes: document.getElementById('oNotes').value,
+        status: 'Ready to Send'
+      });
+      renderAll();
+    }
+
+    function showPitch(i) {
+      const l = leads[i];
+      document.getElementById('pitchText').innerText = `Subject: Guest Contribution for ${l.site}\n\nHi Editorial Team,\n\nWe published a comprehensive resource: ${l.link} (${l.notes}). Would you consider featuring a guest article or reference?\n\nBest,\n${agency.name}`;
+      document.getElementById('pitchCard').style.display = 'block';
+    }
+
+    function generateSeo() {
+      const base = document.getElementById('gSite').value.replace(/\/$/, '');
+      const slug = document.getElementById('gSlug').value.trim().replace(/^\/|\/$/g, '');
+      const url = slug ? `${base}/${slug}/` : `${base}/`;
+      const title = document.getElementById('gTitle').value;
+      const desc = document.getElementById('gDesc').value;
+      const q = document.getElementById('gFaqQ').value || title;
+      const a = document.getElementById('gFaqA').value || desc;
+      const schema = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } }] };
+      document.getElementById('genHead').innerText = `<title>${title}</title>\n<meta name="description" content="${desc}" />\n<link rel="canonical" href="${url}" />\n<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n<\/script>`;
+      document.getElementById('genSitemap').innerText = `  <url>\n    <loc>${url}</loc>\n    <priority>0.90</priority>\n  </url>`;
+      document.getElementById('genLlms').innerText = `- [${title}](${url}): ${desc}`;
+      document.getElementById('genOutput').style.display = 'block';
+    }
+
+    function renderChecklist() {
+      const done = GEO_ITEMS.filter((_, idx) => checks[idx]).length;
+      document.getElementById('geoChecklistCount').innerText = `${done}/${GEO_ITEMS.length}`;
+      document.getElementById('kpiCheck').innerText = `${done}/${GEO_ITEMS.length}`;
+      document.getElementById('geoChecklist').innerHTML = GEO_ITEMS.map((item, idx) => `
+        <label style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.45rem;cursor:pointer;color:#e2e8f0;">
+          <input type="checkbox" style="width:auto;margin:0;" ${checks[idx] ? 'checked' : ''} onchange="checks[${idx}]=this.checked;localStorage.setItem('rp_checks',JSON.stringify(checks));renderChecklist();" />
+          <span>${item}</span>
+        </label>
+      `).join('');
+    }
+
+    function saveSettings() {
+      agency = { name: document.getElementById('sName').value, tagline: document.getElementById('sTagline').value, email: document.getElementById('sEmail').value };
+      localStorage.setItem('rp_agency', JSON.stringify(agency));
+      document.getElementById('agencySidebarName').innerText = agency.name;
+    }
+
+    document.getElementById('sName').value = agency.name;
+    document.getElementById('sTagline').value = agency.tagline;
+    document.getElementById('sEmail').value = agency.email;
+    document.getElementById('agencySidebarName').innerText = agency.name;
+    renderAll();
+  </script>
+</body>
+</html>

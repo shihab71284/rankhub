@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankPulse SaaSHub — Commercial SEO, GEO & AEO Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --sidebar: #0b1120;
+      --surface: #111827;
+      --surface-2: #161f33;
+      --border: #1e293b;
+      --border-hover: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 1.35rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.25rem 0.5rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 11px;
+      display: grid; place-items: center; overflow: hidden;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+    .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-tier { font-size: 0.7rem; color: var(--emerald); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .nav-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .tab-btn {
+      width: 100%; text-align: left; background: transparent; color: var(--muted);
+      border: 1px solid transparent; padding: 0.65rem 0.85rem; border-radius: 10px;
+      cursor: pointer; font-weight: 600; font-size: 0.88rem;
+      display: flex; align-items: center; gap: 0.6rem; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.04); color: #fff; }
+    .tab-btn.active {
+      background: rgba(99, 102, 241, 0.14);
+      color: #c7d2fe;
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); margin-right: 6px; }
+
+    /* Main Content */
+    .main {
+      margin-left: 260px;
+      flex: 1;
+      padding: 1.5rem 2rem 3rem;
+      max-width: 1400px;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .topbar h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.86rem; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; margin-top: 0.25rem; color: #fff; }
+    .kpi-sub { font-size: 0.78rem; color: var(--emerald); margin-top: 0.15rem; }
+
+    /* Panels & Cards */
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem;
+      margin-bottom: 1rem; transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: var(--border-hover); }
+    .card h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 0.75rem; color: #fff; }
+    .site-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.5rem; }
+    .score-pill {
+      font-weight: 800; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 999px;
+      border: 1px solid var(--border); white-space: nowrap;
+    }
+    .progress-track { height: 6px; background: #0b1120; border-radius: 999px; overflow: hidden; margin: 0.65rem 0 0.85rem; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    .badge {
+      display: inline-block; padding: 0.22rem 0.6rem; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+      border: 1px solid var(--border); margin-right: 0.35rem; margin-bottom: 0.35rem;
+    }
+    .ok { color: var(--emerald); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
+    .warn { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+    .bad { color: var(--rose); border-color: rgba(244,63,94,0.4); background: rgba(244,63,94,0.1); }
+
+    .btn {
+      background: var(--primary); color: #fff; border: none; padding: 0.55rem 0.95rem; border-radius: 9px;
+      font-weight: 600; cursor: pointer; font-size: 0.84rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-green { background: var(--emerald); color: #042f2e; font-weight: 700; }
+    .btn-green:hover { background: #059669; color: #fff; }
+    .btn-dark { background: #0b1120; border: 1px solid var(--border); color: #e2e8f0; }
+    .btn-dark:hover { border-color: var(--border-hover); color: #fff; }
+    .btn-red { background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.4); color: #fda4af; }
+    .btn-red:hover { background: rgba(244,63,94,0.22); }
+
+    input, select, textarea {
+      width: 100%; background: #0b1120; color: #fff; border: 1px solid var(--border);
+      border-radius: 9px; padding: 0.6rem 0.75rem; font-size: 0.88rem; margin-bottom: 0.75rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    label { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 0.3rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: #cbd5e1; background: #0b1120; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    pre {
+      background: #0b1120; border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+      overflow-x: auto; font-size: 0.82rem; color: #cbd5e1; white-space: pre-wrap;
+    }
+    .live-line { font-size: 0.8rem; margin-top: 0.55rem; color: var(--muted); }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.55rem 0.7rem;
+      background: #0b1120; border: 1px solid var(--border); border-radius: 9px;
+      cursor: pointer; font-size: 0.84rem; color: #e2e8f0; margin-bottom: 0.5rem;
+    }
+    .check-row input[type="checkbox"] { width: 16px; height: 16px; margin: 0.15rem 0 0; accent-color: var(--emerald); flex-shrink: 0; }
+    .check-row.done span { color: var(--muted); text-decoration: line-through; }
+    .winner-banner {
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      body { flex-direction: column; }
+      .main { margin-left: 0; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo"><img src="/logo.svg" alt="RankPulse Hub Logo" style="width:100%;height:100%;display:block;" /></div>
+        <div>
+          <div class="brand-title">RankPulse Hub</div>
+          <div class="brand-tier">Agency SaaS Edition</div>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <button class="tab-btn active" onclick="showTab('health', this)">&#127760; Client Websites</button>
+        <button class="tab-btn" onclick="showTab('compare', this)">&#9878; Competitor Compare</button>
+        <button class="tab-btn" onclick="showTab('indexnow', this)">&#9889; IndexNow Submitter</button>
+        <button class="tab-btn" onclick="showTab('outreach', this)">&#128231; Outreach CRM</button>
+        <button class="tab-btn" onclick="showTab('generator', this)">&#10024; GEO &amp; Schema Builder</button>
+        <button class="tab-btn" onclick="showTab('verify', this)">&#9989; QA &amp; Audit Runner</button>
+        <button class="tab-btn" onclick="showTab('settings', this)">&#9881; White-Label Branding</button>
+      </nav>
+    </div>
+    <div class="sidebar-foot">
+      <div><span class="status-dot"></span>SQLite Engine Online</div>
+      <div style="margin-top:0.25rem;" id="agencySidebarName">Shikka &amp; VATX Digital Advisory</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>SEO, GEO &amp; AI Search Command Center</h1>
+        <div class="sub">Manage client websites, run live 0–100 audits, trigger IndexNow, and export white-label reports.</div>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-green" onclick="runRemoteAuditAll()">Run Live Audit (All)</button>
+        <button class="btn btn-dark" onclick="loadPortfolio()">Refresh Workspace</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Client Websites</div>
+        <div class="kpi-val" id="kpiSites">0</div>
+        <div class="kpi-sub">Active in workspace</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Avg SEO / GEO Score</div>
+        <div class="kpi-val" id="kpiAvgScore">--</div>
+        <div class="kpi-sub">Live remote readiness</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Outreach Pipeline</div>
+        <div class="kpi-val" id="kpiLeads">0</div>
+        <div class="kpi-sub">Tracked backlink targets</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">IndexNow Pings</div>
+        <div class="kpi-val" id="kpiPings">0</div>
+        <div class="kpi-sub">Instant search submissions</div>
+      </div>
+    </div>
+
+    <section id="tab-health" class="panel active">
+      <div class="card">
+        <h2>+ Add Client Website (Works with Any Public Domain)</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+          <div><label>Client / Brand Name</label><input id="cName" placeholder="e.g. Acme Academy" /></div>
+          <div><label>Website URL (https://...)</label><input id="cUrl" placeholder="https://example.com" /></div>
+          <div><label>Niche / Industry</label><input id="cNiche" placeholder="e.g. EdTech / SaaS / Legal" /></div>
+          <div><label>IndexNow Key (optional)</label><input id="cKey" placeholder="32-char hex key" /></div>
+        </div>
+        <button class="btn" onclick="addClientSite()">+ Add to Workspace</button>
+        <span id="addSiteMsg" class="sub" style="margin-left:0.75rem;"></span>
+      </div>
+      <div id="portfolioGrid" class="grid">Loading websites...</div>
+      <div class="card" id="historyCard" style="display:none; margin-top:1rem;">
+        <div class="site-head">
+          <div>
+            <h2 id="historyTitle" style="margin-bottom:0.2rem;">Audit History Trend</h2>
+            <div class="sub">Historical 0–100 SEO/GEO/AEO snapshots stored in SQLite.</div>
+          </div>
+          <a id="historyCsvBtn" class="btn btn-green" href="#" download>Export CSV</a>
+        </div>
+        <div id="historyTableWrap" style="overflow-x:auto; margin-top:0.75rem;"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="panel">
+      <div class="card">
+        <h2>Head-to-Head Competitor Comparison (Live 0–100 Audit)</h2>
+        <p class="sub" style="margin-bottom:1rem;">Compare any two public URLs side-by-side across Technical, GEO (llms.txt), On-Page, Schema.org AEO, and Deep On-Page metrics without registering them.</p>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+          <div><label for="cmpUrlA">Website A (Your Client / Target)</label><input id="cmpUrlA" placeholder="https://shikka.bd" /></div>
+          <div><label for="cmpUrlB">Website B (Competitor)</label><input id="cmpUrlB" placeholder="https://competitor.com" /></div>
+        </div>
+        <button class="btn btn-green" onclick="runComparison()">Run Head-to-Head Comparison</button>
+        <span id="cmpStatus" class="sub" style="margin-left:0.75rem;"></span>
+      </div>
+      <div id="compareOutput" style="display:none;"></div>
+    </section>
+
+    <section id="tab-indexnow" class="panel">
+      <div class="card">
+        <h2>Instant IndexNow Submitter (Bing / Yandex / ChatGPT Search)</h2>
+        <label for="inSite">Select Website</label>
+        <select id="inSite" onchange="prefillIndexNowUrls()"></select>
+        <label for="inUrls">URLs to Submit (one per line)</label>
+        <textarea id="inUrls" rows="6"></textarea>
+        <button class="btn btn-green" onclick="sendIndexNow()">Submit to IndexNow Now</button>
+        <div id="inResult" class="live-line" style="margin-top:0.75rem;"></div>
+      </div>
+      <div class="card">
+        <h2>Recent IndexNow Submissions</h2>
+        <div id="inHistory">No submissions yet.</div>
+      </div>
+    </section>
+
+    <section id="tab-outreach" class="panel">
+      <div class="card">
+        <h2>Add Outreach / Backlink Lead</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+          <div><label>Client Website</label><select id="oClientSite"></select></div>
+          <div><label>Target Site / Org</label><input id="oSite" placeholder="https://example.com" /></div>
+          <div><label>Contact (Email / Form / LinkedIn)</label><input id="oContact" placeholder="editor@example.com" /></div>
+          <div><label>Your Target URL</label><input id="oLink" placeholder="https://example.com/guide/" /></div>
+          <div><label>Pitch Notes</label><input id="oNotes" placeholder="Guest post topic..." /></div>
+        </div>
+        <button class="btn" onclick="addOutreach()">Add Lead to CRM</button>
+      </div>
+      <div class="card">
+        <h2>Outreach &amp; Backlink CRM</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Date</th><th>Target</th><th>Contact</th><th>Your Link</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="outreachBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" id="pitchCard" style="display:none;">
+        <h2>Generated Outreach Pitch</h2>
+        <pre id="pitchText"></pre>
+      </div>
+    </section>
+
+    <section id="tab-generator" class="panel">
+      <div class="card">
+        <h2>SEO / GEO / Schema.org / llms.txt Builder</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div><label>Website</label><select id="gSite"></select></div>
+          <div><label>Page Slug</label><input id="gSlug" placeholder="e.g. study-abroad or tools/vat-calculator" /></div>
+          <div><label>SEO Title</label><input id="gTitle" placeholder="Page Title" /></div>
+          <div><label>Meta Description</label><input id="gDesc" placeholder="150-160 char summary" /></div>
+          <div><label>FAQ Question (for AEO/GEO)</label><input id="gFaqQ" placeholder="Main question users ask" /></div>
+          <div><label>FAQ Direct Answer</label><input id="gFaqA" placeholder="Concise 2-3 sentence answer" /></div>
+        </div>
+        <button class="btn" onclick="generateSeo()">Generate Complete SEO/GEO Pack</button>
+      </div>
+      <div class="card" id="genOutput" style="display:none;">
+        <h2>1. HTML &lt;head&gt; + JSON-LD Schema</h2>
+        <pre id="genHead"></pre>
+        <h2 style="margin-top:1rem;">2. sitemap.xml &lt;url&gt; Block</h2>
+        <pre id="genSitemap"></pre>
+        <h2 style="margin-top:1rem;">3. llms.txt Entry</h2>
+        <pre id="genLlms"></pre>
+      </div>
+      <div class="card">
+        <div class="site-head">
+          <div>
+            <h2 style="margin-bottom:0.2rem;">Interactive GEO &amp; Schema Readiness Checklist</h2>
+            <div class="sub">Track AI Search (ChatGPT / Perplexity / Google AI Overviews) &amp; Technical SEO readiness before publishing.</div>
+          </div>
+          <div class="row-actions">
+            <span id="geoChecklistCount" class="score-pill ok">0 / 10 Ready (0%)</span>
+            <button class="btn btn-dark" onclick="resetGeoChecklist()">Reset</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="geoChecklistBar" class="progress-fill" style="width:0%; background:var(--emerald);"></div>
+        </div>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top:0.75rem;">
+          <div>
+            <label class="check-row"><input type="checkbox" data-geo-id="llms_txt" onchange="updateGeoChecklist()" /><span><code>/llms.txt</code> present at root with Markdown headings &amp; key URLs</span></label>
+            <label class="check-row"><input type="checkbox" data-geo-id="robots_ai" onchange="updateGeoChecklist()" /><span><code>robots.txt</code> allows GPTBot, OAI-SearchBot, PerplexityBot &amp; ClaudeBot</span></label>
+            <label class="check-row"><input type="checkbox" data-geo-id="org_schema" onchange="updateGeoChecklist()" /><span><code>Organization</code> / <code>EducationalOrganization</code> JSON-LD verified</span></label>
+            <label class="check-row"><input type="checkbox" data-geo-id="faq_schema" onchange="updateGeoChecklist()" /><span><code>FAQPage</code> JSON-LD matches visible Q&amp;A direct answers</span></label>
+            <label class="check-row"><input type="checkbox" data-geo-id="breadcrumb_schema" onchange="updateGeoChecklist()" /><span><code>BreadcrumbList</code> JSON-LD included for site hierarchy</span></label>
+          </div>
+          <div>
+            <label class="check-row"><input type="checkbox" data-geo-id="single_h1" onchange="updateGeoChecklist()" /><span>Single primary <code>&lt;h1&gt;</code> &amp; 300+ visible words on target page</span></label>
+            <label class="check-row"><input type="checkbox" data-geo-id="meta_og" onchange="updateGeoChecklist()" /><span>Unique <code>&lt;title&gt;</code>, meta description, canonical &amp; <code>og:image</code></span></label>
+            <label class="check-row"><input type="checkbox" data-geo-id="viewport" onchange="updateGeoChecklist()" /><span>Mobile <code>&lt;meta name="viewport"&gt;</code> tag present</span></label>
+            <label class="check-row"><input type="checkbox" data-geo-id="sitemap_xml" onchange="updateGeoChecklist()" /><span>URL added to <code>sitemap.xml</code> with fresh <code>&lt;lastmod&gt;</code></span></label>
+            <label class="check-row"><input type="checkbox" data-geo-id="indexnow" onchange="updateGeoChecklist()" /><span>Submitted via IndexNow for instant Bing/ChatGPT indexing</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-verify" class="panel">
+      <div class="card">
+        <h2>Portfolio Verification Suites</h2>
+        <p class="sub" style="margin-bottom:1rem;">Run automated SEO, AEO, Schema.org, and Sitemap checks across connected repositories.</p>
+        <div class="row-actions">
+          <button class="btn btn-green" onclick="runVerify('e2e')">Run Portfolio E2E Suite (24 Tests)</button>
+          <button class="btn" onclick="runVerify('shikka_aeo')">Run Shikka.bd AEO Audit</button>
+        </div>
+        <pre id="verifyOut" style="margin-top:1rem;">Click a button above to run verification...</pre>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="panel">
+      <div class="card">
+        <h2>White-Label Agency Settings (Client PDF/HTML Reports)</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div><label>Agency / Brand Name</label><input id="sName" /></div>
+          <div><label>Report Tagline</label><input id="sTagline" /></div>
+          <div><label>Contact Email</label><input id="sEmail" /></div>
+          <div><label>Agency Website</label><input id="sWebsite" /></div>
+        </div>
+        <button class="btn btn-green" onclick="saveSettings()">Save White-Label Settings</button>
+        <span id="settingsMsg" class="sub" style="margin-left:0.75rem;"></span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let portfolioData = [];
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    async function loadPortfolio() {
+      const res = await fetch('/api/portfolio');
+      const data = await res.json();
+      portfolioData = data.sites || [];
+      renderPortfolio();
+      populateSiteSelects();
+      updateKpis();
+    }
+
+    function updateKpis() {
+      document.getElementById('kpiSites').innerText = portfolioData.length;
+      const scored = portfolioData.filter(s => s.remote_score !== null && s.remote_score !== undefined);
+      if (scored.length) {
+        const avg = Math.round(scored.reduce((a, b) => a + b.remote_score, 0) / scored.length);
+        document.getElementById('kpiAvgScore').innerText = avg + '/100';
+      } else {
+        document.getElementById('kpiAvgScore').innerText = '--';
+      }
+    }
+
+    function scoreClass(score) {
+      if (score === null || score === undefined) return 'warn';
+      if (score >= 80) return 'ok';
+      if (score >= 50) return 'warn';
+      return 'bad';
+    }
+
+    function scoreColor(score) {
+      if (score === null || score === undefined) return '#f59e0b';
+      if (score >= 80) return '#10b981';
+      if (score >= 50) return '#f59e0b';
+      return '#f43f5e';
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      grid.innerHTML = portfolioData.map(s => `
+        <div class="card" id="card-${s.id}">
+          <div class="site-head">
+            <div>
+              <h2 style="margin-bottom:0.15rem;">${s.name}</h2>
+              <div class="sub">${s.domain} &bull; ${s.niche || 'Client Website'}</div>
+            </div>
+            <span class="score-pill ${scoreClass(s.remote_score)}">${s.remote_score !== null ? s.remote_score + '/100' : 'Unscored'}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${s.remote_score !== null ? s.remote_score : 10}%; background:${scoreColor(s.remote_score)};"></div>
+          </div>
+          <div>
+            <span class="badge ${s.indexnow_key_ok ? 'ok' : 'warn'}">IndexNow: ${s.indexnow_key_ok ? 'Ready' : 'No Key'}</span>
+            <span class="badge ok">${s.mode === 'local+remote' ? 'Local + Live' : 'Remote SaaS'}</span>
+            ${s.mode === 'local+remote' ? `
+              <span class="badge ${s.robots_ok ? 'ok' : 'bad'}">robots.txt</span>
+              <span class="badge ${s.llms_ok ? 'ok' : 'bad'}">llms.txt</span>
+              <span class="badge ok">${s.sitemap_count} URLs</span>
+            ` : ''}
+          </div>
+          <div class="row-actions" style="margin-top:0.85rem;">
+            <button class="btn" onclick="runRemoteAuditOne('${s.id}')">Run Audit</button>
+            <button class="btn btn-dark" onclick="loadAuditHistory('${s.id}', '${s.name.replace(/'/g, "\\'")}')">History</button>
+            <a class="btn btn-dark" href="/api/report/${s.id}" target="_blank">Client Report</a>
+            <button class="btn btn-red" onclick="deleteSite('${s.id}')">Remove</button>
+          </div>
+          <div id="live-${s.id}" class="live-line">${s.remote_checked_at ? 'Last audited: ' + s.remote_checked_at : 'Click Run Audit for live 0-100 score.'}</div>
+        </div>
+      `).join('');
+    }
+
+    function populateSiteSelects() {
+      const opts = portfolioData.map(s => `<option value="${s.id}">${s.name} (${s.domain})</option>`).join('');
+      document.getElementById('inSite').innerHTML = opts;
+      document.getElementById('gSite').innerHTML = opts;
+      document.getElementById('oClientSite').innerHTML = '<option value="">All / General</option>' + opts;
+      prefillIndexNowUrls();
+    }
+
+    async function addClientSite() {
+      const payload = {
+        name: document.getElementById('cName').value,
+        base_url: document.getElementById('cUrl').value,
+        niche: document.getElementById('cNiche').value,
+        indexnow_key: document.getElementById('cKey').value,
+      };
+      const res = await fetch('/api/sites', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.error) { document.getElementById('addSiteMsg').innerText = 'Error: ' + data.error; return; }
+      document.getElementById('addSiteMsg').innerText = 'Added ' + data.site.domain + '!';
+      document.getElementById('cName').value = '';
+      document.getElementById('cUrl').value = '';
+      document.getElementById('cNiche').value = '';
+      document.getElementById('cKey').value = '';
+      loadPortfolio();
+    }
+
+    async function deleteSite(id) {
+      await fetch('/api/sites/' + id, { method: 'DELETE' });
+      loadPortfolio();
+    }
+
+    async function runRemoteAuditOne(siteId) {
+      const el = document.getElementById('live-' + siteId);
+      el.innerText = 'Running live 0-100 SEO/GEO/AEO audit...';
+      const res = await fetch('/api/remote-audit', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ site_id: siteId })
+      });
+      const data = await res.json();
+      const r = data.results[0];
+      const m = r.summary.onpage_metrics || {};
+      const deepLine = m.word_count !== undefined
+        ? `<div style="margin-top:0.35rem;">Deep On-Page: H1=${m.h1_count}, Words=${m.word_count}, Viewport=${m.has_viewport ? 'Yes' : 'No'}, Broken Links=${(m.broken_links || []).length}/${m.broken_links_checked || 0}</div>`
+        : '';
+      el.innerHTML = `<strong>Score: ${r.score}/100</strong> &mdash; ` + r.summary.findings.map(f =>
+        `<span class="badge ${f.status === 'pass' ? 'ok' : (f.status === 'warn' ? 'warn' : 'bad')}">${f.category}: ${f.status}</span>`
+      ).join('') + deepLine;
+      const idx = portfolioData.findIndex(s => s.id === siteId);
+      if (idx >= 0) { portfolioData[idx].remote_score = r.score; updateKpis(); }
+    }
+
+    async function loadAuditHistory(siteId, siteName) {
+      const card = document.getElementById('historyCard');
+      const wrap = document.getElementById('historyTableWrap');
+      document.getElementById('historyTitle').innerText = `Audit History Trend — ${siteName}`;
+      document.getElementById('historyCsvBtn').href = `/api/audit-history/export?site_id=${encodeURIComponent(siteId)}`;
+      card.style.display = 'block';
+      wrap.innerHTML = 'Loading audit history...';
+      const res = await fetch(`/api/audit-history?site_id=${encodeURIComponent(siteId)}`);
+      const data = await res.json();
+      const rows = data.history || [];
+      if (!rows.length) {
+        wrap.innerHTML = '<div class="sub">No audit snapshots yet. Click "Run Audit" on this site first.</div>';
+        return;
+      }
+      wrap.innerHTML = `
+        <table>
+          <thead><tr><th>Checked At</th><th>Score</th><th>Trend</th><th>H1</th><th>Words</th><th>Viewport</th><th>Sitemap URLs</th></tr></thead>
+          <tbody>
+            ${rows.map(r => {
+              const m = r.onpage_metrics || {};
+              return `<tr>
+                <td>${r.checked_at}</td>
+                <td><span class="score-pill ${scoreClass(r.score)}">${r.score}/100</span></td>
+                <td style="min-width:120px;"><div class="progress-track" style="margin:0;"><div class="progress-fill" style="width:${r.score}%; background:${scoreColor(r.score)};"></div></div></td>
+                <td>${m.h1_count !== undefined ? m.h1_count : '-'}</td>
+                <td>${m.word_count !== undefined ? m.word_count : '-'}</td>
+                <td>${m.has_viewport !== undefined ? (m.has_viewport ? 'Yes' : 'No') : '-'}</td>
+                <td>${r.sitemap_count}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function runComparison() {
+      const url_a = document.getElementById('cmpUrlA').value.trim();
+      const url_b = document.getElementById('cmpUrlB').value.trim();
+      const statusEl = document.getElementById('cmpStatus');
+      const outEl = document.getElementById('compareOutput');
+      statusEl.innerText = 'Auditing both URLs live...';
+      outEl.style.display = 'none';
+      const res = await fetch('/api/compare', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ url_a, url_b })
+      });
+      const data = await res.json();
+      if (data.error) { statusEl.innerText = 'Error: ' + data.error; return; }
+      statusEl.innerText = 'Comparison complete!';
+      const c = data.comparison;
+      const a = c.site_a;
+      const b = c.site_b;
+      const winnerLabel = c.winner === 'tie'
+        ? `Tie (${a.score}/100 each)`
+        : `${c.winner === 'a' ? a.url : b.url} leads by +${c.score_diff} pts`;
+      const ma = a.onpage_metrics || {};
+      const mb = b.onpage_metrics || {};
+      outEl.innerHTML = `
+        <div class="winner-banner">
+          <div style="font-weight:800; font-size:1.05rem; color:#fff;">Winner: ${winnerLabel}</div>
+          <div class="sub">${c.gaps.length ? c.gaps.join(' | ') : 'Both websites scored identically across all 4 categories.'}</div>
+        </div>
+        <div class="card">
+          <h2>Side-by-Side Category Breakdown</h2>
+          <table>
+            <thead><tr><th>Category (Max 25)</th><th>${a.url} (${a.score}/100)</th><th>${b.url} (${b.score}/100)</th><th>Leader</th></tr></thead>
+            <tbody>
+              ${c.category_comparison.map(row => `
+                <tr>
+                  <td><strong>${row.category}</strong></td>
+                  <td>${row.score_a} / ${row.max_score}</td>
+                  <td>${row.score_b} / ${row.max_score}</td>
+                  <td><span class="badge ${row.winner === 'tie' ? 'warn' : 'ok'}">${row.winner === 'a' ? 'Site A' : (row.winner === 'b' ? 'Site B' : 'Tie')}</span></td>
+                </tr>
+              `).join('')}
+              <tr><td><strong>Deep On-Page: H1 Count</strong></td><td>${ma.h1_count ?? '-'}</td><td>${mb.h1_count ?? '-'}</td><td>-</td></tr>
+              <tr><td><strong>Deep On-Page: Word Count</strong></td><td>${ma.word_count ?? '-'}</td><td>${mb.word_count ?? '-'}</td><td>-</td></tr>
+              <tr><td><strong>Deep On-Page: Mobile Viewport</strong></td><td>${ma.has_viewport ? 'Yes' : 'No'}</td><td>${mb.has_viewport ? 'Yes' : 'No'}</td><td>-</td></tr>
+              <tr><td><strong>Deep On-Page: Broken Links</strong></td><td>${(ma.broken_links || []).length}/${ma.broken_links_checked || 0}</td><td>${(mb.broken_links || []).length}/${mb.broken_links_checked || 0}</td><td>-</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      outEl.style.display = 'block';
+    }
+
+    async function runRemoteAuditAll() {
+      for (const s of portfolioData) {
+        await runRemoteAuditOne(s.id);
+      }
+      loadPortfolio();
+    }
+
+    function prefillIndexNowUrls() {
+      const id = document.getElementById('inSite').value;
+      const site = portfolioData.find(s => s.id === id);
+      if (!site) return;
+      const urls = (site.sitemap_sample && site.sitemap_sample.length) ? site.sitemap_sample.slice(0, 6) : [site.base_url + '/'];
+      document.getElementById('inUrls').value = urls.join('\n');
+    }
+
+    async function sendIndexNow() {
+      const site_id = document.getElementById('inSite').value;
+      const urls = document.getElementById('inUrls').value.split('\n').map(u => u.trim()).filter(Boolean);
+      const resEl = document.getElementById('inResult');
+      resEl.innerText = 'Submitting to IndexNow...';
+      const res = await fetch('/api/indexnow', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ site_id, urls })
+      });
+      const data = await res.json();
+      if (data.error) { resEl.innerText = 'Error: ' + data.error; return; }
+      const e = data.entry;
+      resEl.innerHTML = `<span class="badge ${e.ok ? 'ok' : 'bad'}">${e.domain}: HTTP ${e.status_code} (${e.url_count} URLs)</span>`;
+      renderIndexNowHistory(data.history);
+    }
+
+    async function loadIndexNowHistory() {
+      const res = await fetch('/api/indexnow/history');
+      const data = await res.json();
+      const hist = data.history || [];
+      document.getElementById('kpiPings').innerText = hist.length;
+      renderIndexNowHistory(hist);
+    }
+
+    function renderIndexNowHistory(hist) {
+      const el = document.getElementById('inHistory');
+      document.getElementById('kpiPings').innerText = hist.length;
+      if (!hist.length) { el.innerText = 'No submissions yet.'; return; }
+      el.innerHTML = hist.slice(0, 10).map(h =>
+        `<div style="margin-bottom:0.45rem;"><span class="badge ${h.ok ? 'ok' : 'bad'}">${h.timestamp}</span> <strong>${h.domain}</strong> &rarr; HTTP ${h.status_code} (${h.url_count} URLs)</div>`
+      ).join('');
+    }
+
+    let outreachRows = [];
+    async function loadOutreach() {
+      const res = await fetch('/api/outreach');
+      const data = await res.json();
+      outreachRows = data.rows || [];
+      document.getElementById('kpiLeads').innerText = outreachRows.length;
+      renderOutreach();
+    }
+
+    function renderOutreach() {
+      const tbody = document.getElementById('outreachBody');
+      document.getElementById('kpiLeads').innerText = outreachRows.length;
+      tbody.innerHTML = outreachRows.map((r, idx) => `
+        <tr>
+          <td>${r.Date}</td>
+          <td><strong>${r.Site}</strong><br><span class="sub">${r.Notes}</span></td>
+          <td>${r.Contact}</td>
+          <td><a href="${r.Link}" target="_blank" style="color:var(--sky);">${r.Link}</a></td>
+          <td>
+            <select onchange="updateStatus(${r.id}, this.value)" style="margin:0; padding:0.3rem;">
+              ${['Ready to Send','Sent','Follow-Up Sent','Accepted','Published','Declined'].map(st =>
+                `<option value="${st}" ${r.Status === st ? 'selected' : ''}>${st}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td><button class="btn btn-dark" onclick="showPitch(${idx})">Generate Pitch</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function addOutreach() {
+      const payload = {
+        site_id: document.getElementById('oClientSite').value,
+        Site: document.getElementById('oSite').value,
+        Contact: document.getElementById('oContact').value,
+        Link: document.getElementById('oLink').value,
+        Notes: document.getElementById('oNotes').value,
+      };
+      const res = await fetch('/api/outreach', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      outreachRows = data.rows || [];
+      renderOutreach();
+    }
+
+    async function updateStatus(leadId, status) {
+      const res = await fetch('/api/outreach/status', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ id: leadId, status })
+      });
+      const data = await res.json();
+      outreachRows = data.rows || [];
+    }
+
+    function showPitch(idx) {
+      const r = outreachRows[idx];
+      let host = 'our site';
+      try { host = new URL(r.Link).hostname; } catch {}
+      const text = `Subject: Guest Contribution / Resource Suggestion for ${r.Site}\n\nHi Editorial Team,\n\nI’m reaching out from ${host}. We recently published a comprehensive resource that aligns closely with your readers:\n\nResource: ${r.Link}\nTopic / Angle: ${r.Notes}\n\nWould you be open to featuring a guest article or including this as a helpful reference for your audience?\n\nBest regards,\nDigital Advisory Team`;
+      document.getElementById('pitchText').innerText = text;
+      document.getElementById('pitchCard').style.display = 'block';
+      document.getElementById('pitchCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function generateSeo() {
+      const res = await fetch('/api/generate-seo', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          site_id: document.getElementById('gSite').value,
+          slug: document.getElementById('gSlug').value,
+          title: document.getElementById('gTitle').value,
+          description: document.getElementById('gDesc').value,
+          faq_q: document.getElementById('gFaqQ').value,
+          faq_a: document.getElementById('gFaqA').value,
+        })
+      });
+      const data = await res.json();
+      document.getElementById('genHead').innerText = data.head_snippet;
+      document.getElementById('genSitemap').innerText = data.sitemap_snippet;
+      document.getElementById('genLlms').innerText = data.llms_snippet;
+      document.getElementById('genOutput').style.display = 'block';
+    }
+
+    async function runVerify(suite) {
+      const out = document.getElementById('verifyOut');
+      out.innerText = 'Running ' + suite + '...';
+      const res = await fetch('/api/verify', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ suite })
+      });
+      const data = await res.json();
+      out.innerText = (data.ok ? 'PASSED\n\n' : 'FAILED\n\n') + (data.output || data.error || '');
+    }
+
+    async function loadSettings() {
+      const res = await fetch('/api/settings');
+      const data = await res.json();
+      const s = data.settings || {};
+      document.getElementById('sName').value = s.agency_name || '';
+      document.getElementById('sTagline').value = s.agency_tagline || '';
+      document.getElementById('sEmail').value = s.agency_email || '';
+      document.getElementById('sWebsite').value = s.agency_website || '';
+      if (s.agency_name) document.getElementById('agencySidebarName').innerText = s.agency_name;
+    }
+
+    async function saveSettings() {
+      const payload = {
+        agency_name: document.getElementById('sName').value,
+        agency_tagline: document.getElementById('sTagline').value,
+        agency_email: document.getElementById('sEmail').value,
+        agency_website: document.getElementById('sWebsite').value,
+      };
+      const res = await fetch('/api/settings', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById('settingsMsg').innerText = 'Saved!';
+      if (data.settings && data.settings.agency_name) {
+        document.getElementById('agencySidebarName').innerText = data.settings.agency_name;
+      }
+    }
+
+    const GEO_CHECKLIST_KEY = 'rankpulse_geo_checklist_v1';
+
+    function updateGeoChecklist() {
+      const boxes = document.querySelectorAll('input[data-geo-id]');
+      const state = {};
+      let checked = 0;
+      boxes.forEach(box => {
+        const row = box.closest('.check-row');
+        if (box.checked) {
+          checked++;
+          if (row) row.classList.add('done');
+        } else if (row) {
+          row.classList.remove('done');
+        }
+        state[box.getAttribute('data-geo-id')] = box.checked;
+      });
+      const total = boxes.length;
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+      document.getElementById('geoChecklistCount').innerText = `${checked} / ${total} Ready (${pct}%)`;
+      document.getElementById('geoChecklistBar').style.width = `${pct}%`;
+      try { localStorage.setItem(GEO_CHECKLIST_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function loadGeoChecklist() {
+      try {
+        const raw = localStorage.getItem(GEO_CHECKLIST_KEY);
+        if (raw) {
+          const state = JSON.parse(raw);
+          document.querySelectorAll('input[data-geo-id]').forEach(box => {
+            if (state[box.getAttribute('data-geo-id')]) box.checked = true;
+          });
+        }
+      } catch {}
+      updateGeoChecklist();
+    }
+
+    function resetGeoChecklist() {
+      document.querySelectorAll('input[data-geo-id]').forEach(box => { box.checked = false; });
+      updateGeoChecklist();
+    }
+
+    loadPortfolio();
+    loadIndexNowHistory();
+    loadOutreach();
+    loadSettings();
+    loadGeoChecklist();
+  </script>
+</body>
+</html>

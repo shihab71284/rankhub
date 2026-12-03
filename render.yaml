@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: rankpulse-hub
+    runtime: python
+    buildCommand: ""
+    startCommand: python server.py --no-browser
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0

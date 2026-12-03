@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#062822"/>
+    </linearGradient>
+    <linearGradient id="paddyGrad" x1="64" y1="16" x2="64" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="rootGrad" x1="64" y1="70" x2="64" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bgGrad)" stroke="#10b981" stroke-opacity="0.45" stroke-width="3"/>
+
+  <!-- Central stem -->
+  <path d="M64 20 V74" stroke="url(#paddyGrad)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Golden Paddy Grains (ধানের শীষ) -->
+  <ellipse cx="64" cy="20" rx="4.5" ry="7.5" fill="url(#paddyGrad)"/>
+  <ellipse cx="53" cy="31" rx="4.2" ry="7.2" transform="rotate(-34 53 31)" fill="url(#paddyGrad)"/>
+  <ellipse cx="75" cy="31" rx="4.2" ry="7.2" transform="rotate(34 75 31)" fill="url(#paddyGrad)"/>
+  <ellipse cx="51" cy="45" rx="4.4" ry="7.6" transform="rotate(-38 51 45)" fill="url(#paddyGrad)"/>
+  <ellipse cx="77" cy="45" rx="4.4" ry="7.6" transform="rotate(38 77 45)" fill="url(#paddyGrad)"/>
+  <ellipse cx="53" cy="59" rx="4.2" ry="7.2" transform="rotate(-32 53 59)" fill="url(#paddyGrad)"/>
+  <ellipse cx="75" cy="59" rx="4.2" ry="7.2" transform="rotate(32 75 59)" fill="url(#paddyGrad)"/>
+
+  <!-- Soil / Horizon Circuit Line -->
+  <path d="M30 74 H98" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="64" cy="74" r="4.5" fill="#10b981"/>
+
+  <!-- Circuit Roots (ধানের সার্কিট শিকড়) -->
+  <path d="M64 74 V108" stroke="url(#rootGrad)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 78 L48 90 V104" stroke="url(#rootGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 78 L80 90 V104" stroke="url(#rootGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 84 L34 94 V102" stroke="url(#rootGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 84 L94 94 V102" stroke="url(#rootGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Circuit Terminal Nodes -->
+  <circle cx="64" cy="110" r="3.8" fill="#38bdf8"/>
+  <circle cx="48" cy="105" r="3.4" fill="#10b981"/>
+  <circle cx="80" cy="105" r="3.4" fill="#10b981"/>
+  <circle cx="34" cy="103" r="3" fill="#38bdf8"/>
+  <circle cx="94" cy="103" r="3" fill="#38bdf8"/>
+</svg>
