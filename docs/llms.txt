@@ -1,0 +1,8 @@
+# RankPulse Hub (rankhub.site)
+
+> Commercial SEO, GEO (Generative Engine Optimization), and AEO Command Center for managing multi-client websites, 0-100 live audits, IndexNow submissions, Outreach CRM, and white-label client reports.
+
+## Key pages
+
+- [RankPulse Hub Dashboard](https://rankhub.site/): Interactive multi-client SEO, GEO & Schema command center.
+- [Sitemap](https://rankhub.site/sitemap.xml)
