@@ -7,13 +7,14 @@
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #070b14;
       --sidebar: #0b1120;
       --surface: #111827;
       --surface-2: #161f33;
+      --input-bg: #0b1120;
       --border: #1e293b;
       --border-hover: #334155;
       --text: #f8fafc;
@@ -25,15 +26,28 @@
       --amber: #f59e0b;
       --rose: #f43f5e;
     }
+    html.light {
+      --bg: #f8fafc;
+      --sidebar: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --input-bg: #f8fafc;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
       line-height: 1.55;
       min-height: 100vh;
       display: flex;
+      transition: background 0.2s ease, color 0.2s ease;
     }
+    .kpi-val, .score-pill, table td { font-variant-numeric: tabular-nums; }
     /* Sidebar */
     .sidebar {
       width: 260px;
@@ -104,9 +118,11 @@
     .kpi {
       background: linear-gradient(180deg, var(--surface-2), var(--surface));
       border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
+    .kpi:hover { transform: translateY(-2px); border-color: var(--border-hover); }
     .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; margin-top: 0.25rem; color: #fff; }
+    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; margin-top: 0.25rem; color: var(--text); }
     .kpi-sub { font-size: 0.78rem; color: var(--emerald); margin-top: 0.15rem; }
 
     /* Panels & Cards */
@@ -115,10 +131,10 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem;
-      margin-bottom: 1rem; transition: border-color 0.15s ease;
+      margin-bottom: 1rem; transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .card:hover { border-color: var(--border-hover); }
-    .card h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 0.75rem; color: #fff; }
+    .card:hover { border-color: var(--border-hover); box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.35); }
+    .card h2 { font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text); }
     .site-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.5rem; }
     .score-pill {
       font-weight: 800; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 999px;
@@ -143,13 +159,13 @@
     .btn:hover { background: var(--primary-hover); }
     .btn-green { background: var(--emerald); color: #042f2e; font-weight: 700; }
     .btn-green:hover { background: #059669; color: #fff; }
-    .btn-dark { background: #0b1120; border: 1px solid var(--border); color: #e2e8f0; }
-    .btn-dark:hover { border-color: var(--border-hover); color: #fff; }
+    .btn-dark { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-dark:hover { border-color: var(--border-hover); }
     .btn-red { background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.4); color: #fda4af; }
     .btn-red:hover { background: rgba(244,63,94,0.22); }
 
     input, select, textarea {
-      width: 100%; background: #0b1120; color: #fff; border: 1px solid var(--border);
+      width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border);
       border-radius: 9px; padding: 0.6rem 0.75rem; font-size: 0.88rem; margin-bottom: 0.75rem;
       font-family: inherit;
     }
@@ -157,7 +173,7 @@
     label { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 0.3rem; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: #cbd5e1; background: #0b1120; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    th { color: var(--muted); background: var(--surface-2); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
     pre {
       background: #0b1120; border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
       overflow-x: auto; font-size: 0.82rem; color: #cbd5e1; white-space: pre-wrap;
@@ -176,9 +192,19 @@
     }
 
     @media (max-width: 900px) {
-      .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 0.85rem 1rem; }
+      .brand { padding-bottom: 0.75rem; margin-bottom: 0.75rem; }
+      .nav-list { flex-direction: row; overflow-x: auto; gap: 0.4rem; padding-bottom: 0.25rem; }
+      .tab-btn { width: auto; white-space: nowrap; padding: 0.5rem 0.75rem; font-size: 0.82rem; }
+      .sidebar-foot { display: none; }
       body { flex-direction: column; }
       .main { margin-left: 0; padding: 1rem; }
+    }
+    @media print {
+      .sidebar, .row-actions, input, select, textarea, button { display: none !important; }
+      .main { margin-left: 0; padding: 0; }
+      body { background: #fff; color: #000; }
+      .card, .kpi { border: 1px solid #cbd5e1; box-shadow: none; }
     }
   </style>
 </head>
@@ -217,6 +243,7 @@
       <div class="row-actions">
         <button class="btn btn-green" onclick="runRemoteAuditAll()">Run Live Audit (All)</button>
         <button class="btn btn-dark" onclick="loadPortfolio()">Refresh Workspace</button>
+        <button class="btn btn-dark" id="themeToggleBtn" onclick="toggleTheme()">☀️ Light</button>
       </div>
     </div>
 
@@ -254,6 +281,9 @@
         </div>
         <button class="btn" onclick="addClientSite()">+ Add to Workspace</button>
         <span id="addSiteMsg" class="sub" style="margin-left:0.75rem;"></span>
+      </div>
+      <div style="margin-bottom:0.85rem; display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+        <input id="portfolioSearch" type="text" placeholder="Filter client websites by name, domain or niche..." oninput="renderPortfolio()" style="margin-bottom:0; max-width:420px;" />
       </div>
       <div id="portfolioGrid" class="grid">Loading websites...</div>
       <div class="card" id="historyCard" style="display:none; margin-top:1rem;">
@@ -450,9 +480,34 @@
       return '#f43f5e';
     }
 
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      localStorage.setItem('rankhub_theme', isLight ? 'light' : 'dark');
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = isLight ? '🌙 Dark' : '☀️ Light';
+    }
+    (function initRankhubTheme() {
+      if (localStorage.getItem('rankhub_theme') === 'light') {
+        document.documentElement.classList.add('light');
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = '🌙 Dark';
+      }
+    })();
+
     function renderPortfolio() {
       const grid = document.getElementById('portfolioGrid');
-      grid.innerHTML = portfolioData.map(s => `
+      const q = (document.getElementById('portfolioSearch')?.value || '').trim().toLowerCase();
+      const filtered = q
+        ? portfolioData.filter(s =>
+            (s.name || '').toLowerCase().includes(q) ||
+            (s.domain || '').toLowerCase().includes(q) ||
+            (s.niche || '').toLowerCase().includes(q))
+        : portfolioData;
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="card"><div class="sub">No matching client websites found.</div></div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(s => `
         <div class="card" id="card-${s.id}">
           <div class="site-head">
             <div>
