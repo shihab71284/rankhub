@@ -75,7 +75,14 @@ def init_db() -> None:
                 template TEXT DEFAULT 'Guest Post Pitch (Template 1)',
                 status TEXT DEFAULT 'Ready to Send',
                 target_url TEXT DEFAULT '',
-                notes TEXT DEFAULT ''
+                notes TEXT DEFAULT '',
+                lead_type TEXT DEFAULT 'B2B Client',
+                company TEXT DEFAULT '',
+                role TEXT DEFAULT '',
+                phone TEXT DEFAULT '',
+                linkedin_url TEXT DEFAULT '',
+                icp_score INTEGER DEFAULT 0,
+                verified_status TEXT DEFAULT 'Unverified'
             );
             CREATE TABLE IF NOT EXISTS agency_settings (
                 key TEXT PRIMARY KEY,
@@ -83,6 +90,22 @@ def init_db() -> None:
             );
             """
         )
+
+        existing_cols = {
+            r[1] for r in conn.execute("PRAGMA table_info(outreach_leads)").fetchall()
+        }
+        migrations = {
+            "lead_type": "TEXT DEFAULT 'B2B Client'",
+            "company": "TEXT DEFAULT ''",
+            "role": "TEXT DEFAULT ''",
+            "phone": "TEXT DEFAULT ''",
+            "linkedin_url": "TEXT DEFAULT ''",
+            "icp_score": "INTEGER DEFAULT 0",
+            "verified_status": "TEXT DEFAULT 'Unverified'",
+        }
+        for col, ddl in migrations.items():
+            if col not in existing_cols:
+                conn.execute(f"ALTER TABLE outreach_leads ADD COLUMN {col} {ddl}")
 
         site_count = conn.execute("SELECT COUNT(*) FROM sites").fetchone()[0]
         if site_count == 0:
@@ -305,54 +328,128 @@ def export_audit_history_csv(site_id: str) -> str:
     return buf.getvalue()
 
 
-def list_outreach_leads(site_id: str = "") -> list[dict[str, Any]]:
-    """Return outreach leads, optionally filtered by site_id."""
+def _serialize_lead(r: sqlite3.Row) -> dict[str, Any]:
+    keys = set(r.keys())
+    return {
+        "id": r["id"],
+        "site_id": r["site_id"],
+        "Date": r["date"],
+        "Site": r["target_site"],
+        "Contact": r["contact"],
+        "Template": r["template"],
+        "Status": r["status"],
+        "Link": r["target_url"],
+        "Notes": r["notes"],
+        "lead_type": r["lead_type"] if "lead_type" in keys else "B2B Client",
+        "company": r["company"] if "company" in keys else "",
+        "role": r["role"] if "role" in keys else "",
+        "phone": r["phone"] if "phone" in keys else "",
+        "linkedin_url": r["linkedin_url"] if "linkedin_url" in keys else "",
+        "icp_score": r["icp_score"] if "icp_score" in keys else 0,
+        "verified_status": r["verified_status"] if "verified_status" in keys else "Unverified",
+    }
+
+
+def list_outreach_leads(site_id: str = "", lead_type: str = "") -> list[dict[str, Any]]:
+    """Return outreach leads, optionally filtered by site_id and/or lead_type."""
     init_db()
+    clauses = []
+    params: list[Any] = []
+    if site_id:
+        clauses.append("(site_id = ? OR site_id = '')")
+        params.append(site_id)
+    if lead_type:
+        clauses.append("lead_type = ?")
+        params.append(lead_type)
+    where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     with _connect() as conn:
-        if site_id:
-            rows = conn.execute(
-                "SELECT * FROM outreach_leads WHERE site_id = ? OR site_id = '' ORDER BY id DESC",
-                (site_id,),
-            ).fetchall()
-        else:
-            rows = conn.execute("SELECT * FROM outreach_leads ORDER BY id DESC").fetchall()
-        return [
-            {
-                "id": r["id"],
-                "site_id": r["site_id"],
-                "Date": r["date"],
-                "Site": r["target_site"],
-                "Contact": r["contact"],
-                "Template": r["template"],
-                "Status": r["status"],
-                "Link": r["target_url"],
-                "Notes": r["notes"],
-            }
-            for r in rows
-        ]
+        rows = conn.execute(
+            f"SELECT * FROM outreach_leads {where_sql} ORDER BY id DESC",
+            params,
+        ).fetchall()
+        return [_serialize_lead(r) for r in rows]
+
+
+def _insert_lead_row(conn: sqlite3.Connection, row: dict[str, Any]) -> None:
+    target_site = (row.get("Site") or row.get("company") or row.get("target_site") or "").strip()
+    if not target_site:
+        raise ValueError("Lead 'Site' or 'company' is required.")
+    try:
+        icp_score = int(row.get("icp_score") or 0)
+    except (TypeError, ValueError):
+        icp_score = 0
+    conn.execute(
+        """
+        INSERT INTO outreach_leads (
+            site_id, date, target_site, contact, template, status, target_url, notes,
+            lead_type, company, role, phone, linkedin_url, icp_score, verified_status
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            str(row.get("site_id", "")).strip(),
+            str(row.get("Date") or datetime.now().strftime("%Y-%m-%d")),
+            target_site,
+            str(row.get("Contact") or row.get("email") or "").strip(),
+            str(row.get("Template") or "B2B Outreach Pitch").strip(),
+            str(row.get("Status") or "Ready to Send").strip(),
+            str(row.get("Link") or row.get("website") or "").strip(),
+            str(row.get("Notes") or "").strip(),
+            str(row.get("lead_type") or "B2B Client").strip(),
+            str(row.get("company") or target_site).strip(),
+            str(row.get("role") or "").strip(),
+            str(row.get("phone") or "").strip(),
+            str(row.get("linkedin_url") or "").strip(),
+            max(0, min(100, icp_score)),
+            str(row.get("verified_status") or "Unverified").strip(),
+        ),
+    )
 
 
 def add_outreach_lead(row: dict[str, Any]) -> list[dict[str, Any]]:
     """Insert an outreach lead and return updated list."""
     init_db()
     with _connect() as conn:
-        conn.execute(
-            """
-            INSERT INTO outreach_leads (site_id, date, target_site, contact, template, status, target_url, notes)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                row.get("site_id", "").strip(),
-                row.get("Date") or datetime.now().strftime("%Y-%m-%d"),
-                row.get("Site", "").strip(),
-                row.get("Contact", "").strip(),
-                row.get("Template", "Guest Post Pitch (Template 1)").strip(),
-                row.get("Status", "Ready to Send").strip(),
-                row.get("Link", "").strip(),
-                row.get("Notes", "").strip(),
-            ),
-        )
+        _insert_lead_row(conn, row)
     return list_outreach_leads()
+
+
+def bulk_import_outreach_leads(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Bulk-insert outreach leads and return summary + updated rows."""
+    init_db()
+    inserted = 0
+    with _connect() as conn:
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            if not (row.get("Site") or row.get("company") or row.get("target_site")):
+                continue
+            _insert_lead_row(conn, row)
+            inserted += 1
+    return {"inserted": inserted, "rows": list_outreach_leads()}
+
+
+def export_outreach_leads_csv(site_id: str = "", lead_type: str = "") -> str:
+    """Export outreach leads as CSV string."""
+    rows = list_outreach_leads(site_id=site_id, lead_type=lead_type)
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(
+        [
+            "id", "site_id", "date", "lead_type", "company", "role",
+            "contact", "phone", "linkedin_url", "icp_score", "verified_status",
+            "status", "target_url", "notes",
+        ]
+    )
+    for r in rows:
+        writer.writerow(
+            [
+                r["id"], r["site_id"], r["Date"], r["lead_type"], r["company"],
+                r["role"], r["Contact"], r["phone"], r["linkedin_url"],
+                r["icp_score"], r["verified_status"], r["Status"], r["Link"], r["Notes"],
+            ]
+        )
+    return buf.getvalue()
 
 
 def update_outreach_lead_status(lead_id: int, status: str) -> list[dict[str, Any]]:

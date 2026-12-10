@@ -97,7 +97,15 @@ class CommandCenterHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/outreach":
             qs = parse_qs(parsed.query)
             site_id = qs.get("site_id", [""])[0]
-            self._send_json({"rows": storage.list_outreach_leads(site_id=site_id)})
+            lead_type = qs.get("lead_type", [""])[0]
+            self._send_json({"rows": storage.list_outreach_leads(site_id=site_id, lead_type=lead_type)})
+            return
+
+        if parsed.path == "/api/outreach/export.csv":
+            qs = parse_qs(parsed.query)
+            site_id = qs.get("site_id", [""])[0]
+            lead_type = qs.get("lead_type", [""])[0]
+            self._send_csv(storage.export_outreach_leads_csv(site_id=site_id, lead_type=lead_type), "outreach_leads.csv")
             return
 
         if parsed.path == "/api/settings":
@@ -183,6 +191,15 @@ class CommandCenterHandler(BaseHTTPRequestHandler):
             if parsed.path == "/api/outreach":
                 rows = storage.add_outreach_lead(body)
                 self._send_json({"rows": rows})
+                return
+
+            if parsed.path == "/api/outreach/import":
+                leads = body.get("leads", [])
+                if not isinstance(leads, list):
+                    self._send_json({"error": "'leads' array is required"}, status=HTTPStatus.BAD_REQUEST)
+                    return
+                res = storage.bulk_import_outreach_leads(leads)
+                self._send_json(res, status=HTTPStatus.CREATED)
                 return
 
             if parsed.path == "/api/outreach/status":

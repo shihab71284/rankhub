@@ -221,6 +221,37 @@ class TestCommercialCommandCenter(unittest.TestCase):
                 self.assertEqual(resp.status, 200)
                 self.assertIn("text/csv", resp.headers.get("Content-Type", ""))
                 self.assertIn("shikka,20", resp.read().decode("utf-8").replace("\n", ","))
+
+            imp_req = urllib.request.Request(
+                f"http://127.0.0.1:{port}/api/outreach/import",
+                data=json.dumps({
+                    "leads": [
+                        {
+                            "site_id": "exporter",
+                            "lead_type": "B2B Client",
+                            "company": "Bengal Knitwear Ltd",
+                            "role": "Commercial Manager",
+                            "Contact": "export@bengalknit.example.com",
+                            "icp_score": 92,
+                            "Link": "https://exporter.bd/customs-duty-calculator",
+                            "Notes": "RMG exporter",
+                        }
+                    ]
+                }).encode("utf-8"),
+                method="POST",
+                headers={"Content-Type": "application/json"},
+            )
+            with opener.open(imp_req) as resp:
+                self.assertEqual(resp.status, 201)
+                imp_data = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(imp_data["inserted"], 1)
+                self.assertTrue(any(r["company"] == "Bengal Knitwear Ltd" for r in imp_data["rows"]))
+
+            with opener.open(f"http://127.0.0.1:{port}/api/outreach/export.csv?lead_type=B2B%20Client") as resp:
+                self.assertEqual(resp.status, 200)
+                csv_out = resp.read().decode("utf-8")
+                self.assertIn("Bengal Knitwear Ltd", csv_out)
+                self.assertIn("Commercial Manager", csv_out)
         finally:
             server.shutdown()
             server.server_close()

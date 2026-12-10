@@ -330,27 +330,45 @@
 
     <section id="tab-outreach" class="panel">
       <div class="card">
-        <h2>Add Outreach / Backlink Lead</h2>
-        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+        <h2>Add B2B Prospect / Backlink Lead</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));">
           <div><label>Client Website</label><select id="oClientSite"></select></div>
-          <div><label>Target Site / Org</label><input id="oSite" placeholder="https://example.com" /></div>
-          <div><label>Contact (Email / Form / LinkedIn)</label><input id="oContact" placeholder="editor@example.com" /></div>
-          <div><label>Your Target URL</label><input id="oLink" placeholder="https://example.com/guide/" /></div>
-          <div><label>Pitch Notes</label><input id="oNotes" placeholder="Guest post topic..." /></div>
+          <div><label>Lead Type</label><select id="oLeadType"><option value="B2B Client">B2B Client</option><option value="Backlink">Backlink / Guest Post</option></select></div>
+          <div><label>Company / Target Site</label><input id="oSite" placeholder="e.g. Acme Textiles Ltd" /></div>
+          <div><label>Decision Maker / Role</label><input id="oRole" placeholder="e.g. Commercial Manager" /></div>
+          <div><label>Contact Email</label><input id="oContact" placeholder="export@example.com" /></div>
+          <div><label>Phone / WhatsApp</label><input id="oPhone" placeholder="+8801..." /></div>
+          <div><label>LinkedIn URL</label><input id="oLinkedin" placeholder="https://linkedin.com/in/..." /></div>
+          <div><label>Your Target URL</label><input id="oLink" placeholder="https://exporter.bd/customs-duty-calculator" /></div>
+          <div><label>ICP Score (0–100)</label><input id="oIcpScore" type="number" min="0" max="100" value="85" /></div>
+          <div><label>Pitch Notes / Hook</label><input id="oNotes" placeholder="HS Code & Export Duty automation..." /></div>
         </div>
-        <button class="btn" onclick="addOutreach()">Add Lead to CRM</button>
+        <button class="btn" onclick="addOutreach()">+ Add Lead to CRM</button>
       </div>
       <div class="card">
-        <h2>Outreach &amp; Backlink CRM</h2>
+        <div class="site-head" style="margin-bottom:0.75rem;">
+          <h2>Outreach &amp; B2B Lead CRM</h2>
+          <div class="row-actions">
+            <select id="oFilterType" onchange="renderOutreach()" style="width:auto;margin:0;padding:0.4rem 0.65rem;">
+              <option value="">All Lead Types</option>
+              <option value="B2B Client">B2B Client</option>
+              <option value="Backlink">Backlink</option>
+            </select>
+            <a class="btn btn-green" href="/api/outreach/export.csv" download="outreach_leads.csv">Export CSV</a>
+          </div>
+        </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>Date</th><th>Target</th><th>Contact</th><th>Your Link</th><th>Status</th><th>Action</th></tr></thead>
+            <thead><tr><th>Date / Type</th><th>Company &amp; Role</th><th>Contact</th><th>Your Link</th><th>Status</th><th>Action</th></tr></thead>
             <tbody id="outreachBody"></tbody>
           </table>
         </div>
       </div>
       <div class="card" id="pitchCard" style="display:none;">
-        <h2>Generated Outreach Pitch</h2>
+        <div class="site-head">
+          <h2>Generated Outreach Pitch</h2>
+          <button class="btn btn-dark" onclick="navigator.clipboard?.writeText(document.getElementById('pitchText').innerText)">Copy Pitch</button>
+        </div>
         <pre id="pitchText"></pre>
       </div>
     </section>
@@ -739,13 +757,33 @@
 
     function renderOutreach() {
       const tbody = document.getElementById('outreachBody');
+      const filterType = document.getElementById('oFilterType')?.value || '';
+      const visible = filterType ? outreachRows.filter(r => (r.lead_type || 'B2B Client') === filterType) : outreachRows;
       document.getElementById('kpiLeads').innerText = outreachRows.length;
-      tbody.innerHTML = outreachRows.map((r, idx) => `
+      tbody.innerHTML = visible.map((r) => {
+        const origIdx = outreachRows.indexOf(r);
+        const ltype = r.lead_type || 'B2B Client';
+        const icp = Number(r.icp_score || 0);
+        const gmailHref = r.Contact && r.Contact.includes('@')
+          ? `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(r.Contact)}&su=${encodeURIComponent('Quick note for ' + r.Site)}`
+          : '';
+        return `
         <tr>
-          <td>${r.Date}</td>
-          <td><strong>${r.Site}</strong><br><span class="sub">${r.Notes}</span></td>
-          <td>${r.Contact}</td>
-          <td><a href="${r.Link}" target="_blank" style="color:var(--sky);">${r.Link}</a></td>
+          <td>
+            <div>${r.Date}</div>
+            <span class="badge ${ltype === 'B2B Client' ? 'ok' : 'warn'}" style="margin-top:0.25rem;">${ltype}${icp ? ' · ' + icp : ''}</span>
+          </td>
+          <td>
+            <strong>${r.company || r.Site}</strong>
+            ${r.role ? `<div class="sub">${r.role}</div>` : ''}
+            <div class="sub">${r.Notes || ''}</div>
+          </td>
+          <td>
+            <div>${r.Contact || '—'}</div>
+            ${r.phone ? `<div class="sub">${r.phone}</div>` : ''}
+            ${r.linkedin_url ? `<a href="${r.linkedin_url}" target="_blank" style="color:var(--sky);font-size:0.75rem;">LinkedIn</a>` : ''}
+          </td>
+          <td><a href="${r.Link}" target="_blank" style="color:var(--sky);">${r.Link || '—'}</a></td>
           <td>
             <select onchange="updateStatus(${r.id}, this.value)" style="margin:0; padding:0.3rem;">
               ${['Ready to Send','Sent','Follow-Up Sent','Accepted','Published','Declined'].map(st =>
@@ -753,16 +791,27 @@
               ).join('')}
             </select>
           </td>
-          <td><button class="btn btn-dark" onclick="showPitch(${idx})">Generate Pitch</button></td>
-        </tr>
-      `).join('');
+          <td>
+            <div class="row-actions">
+              <button class="btn btn-dark" onclick="showPitch(${origIdx})">Pitch</button>
+              ${gmailHref ? `<a class="btn btn-green" href="${gmailHref}" target="_blank" rel="noopener">Gmail</a>` : ''}
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
     }
 
     async function addOutreach() {
       const payload = {
         site_id: document.getElementById('oClientSite').value,
+        lead_type: document.getElementById('oLeadType')?.value || 'B2B Client',
         Site: document.getElementById('oSite').value,
+        company: document.getElementById('oSite').value,
+        role: document.getElementById('oRole')?.value || '',
         Contact: document.getElementById('oContact').value,
+        phone: document.getElementById('oPhone')?.value || '',
+        linkedin_url: document.getElementById('oLinkedin')?.value || '',
+        icp_score: Number(document.getElementById('oIcpScore')?.value || 0),
         Link: document.getElementById('oLink').value,
         Notes: document.getElementById('oNotes').value,
       };
@@ -786,9 +835,12 @@
 
     function showPitch(idx) {
       const r = outreachRows[idx];
-      let host = 'our site';
+      let host = 'our platform';
       try { host = new URL(r.Link).hostname; } catch {}
-      const text = `Subject: Guest Contribution / Resource Suggestion for ${r.Site}\n\nHi Editorial Team,\n\nI’m reaching out from ${host}. We recently published a comprehensive resource that aligns closely with your readers:\n\nResource: ${r.Link}\nTopic / Angle: ${r.Notes}\n\nWould you be open to featuring a guest article or including this as a helpful reference for your audience?\n\nBest regards,\nDigital Advisory Team`;
+      const isB2B = (r.lead_type || 'B2B Client') === 'B2B Client';
+      const text = isB2B
+        ? `Subject: Quick workflow win for ${r.company || r.Site} (${host})\n\nHi ${r.role || 'Team'},\n\nI noticed ${r.company || r.Site} handles trade/compliance workflows where manual duty or tax calculations eat up hours.\n\nWe built ${host} (${r.Link}) with instant 8-digit HS Code lookup and automated tax/duty breakdowns tailored for teams like yours.\n\nFocus: ${r.Notes || 'Automated tax & tariff compliance'}\n\nWould you like a 2-minute walkthrough or free team access this week?\n\nBest regards,\nDigital Advisory Team`
+        : `Subject: Guest Contribution / Resource Suggestion for ${r.Site}\n\nHi Editorial Team,\n\nI’m reaching out from ${host}. We recently published a comprehensive resource that aligns closely with your readers:\n\nResource: ${r.Link}\nTopic / Angle: ${r.Notes}\n\nWould you be open to featuring a guest article or including this as a helpful reference for your audience?\n\nBest regards,\nDigital Advisory Team`;
       document.getElementById('pitchText').innerText = text;
       document.getElementById('pitchCard').style.display = 'block';
       document.getElementById('pitchCard').scrollIntoView({ behavior: 'smooth' });
