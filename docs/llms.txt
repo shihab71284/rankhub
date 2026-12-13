@@ -5,4 +5,9 @@
 ## Key pages
 
 - [RankPulse Hub Dashboard](https://rankhub.site/): Interactive multi-client SEO, GEO & Schema command center.
+- [GEO & AEO Optimization Checklist (2026)](https://rankhub.site/guides/geo-aeo-optimization-checklist/): Practical guide to ranking in ChatGPT, Perplexity, and Google AI Overviews.
+- [Schema.org JSON-LD Markup Guide](https://rankhub.site/guides/schema-markup-json-ld-guide/): Organization, SoftwareApplication, BreadcrumbList, and FAQPage JSON-LD templates.
+- [IndexNow & Search Console Instant Indexing](https://rankhub.site/guides/indexnow-instant-indexing/): Speed up search engine crawling and sitemap discovery.
+- [B2B Backlink Outreach Playbook](https://rankhub.site/guides/seo-outreach-crm-backlinks/): High-trust directory and launch platform backlink strategy.
+- [Technical SEO Audit Checklist (2026)](https://rankhub.site/guides/technical-seo-audit-checklist/): URLs, H1 hierarchy, canonicals, meta tags, and internal linking.
 - [Sitemap](https://rankhub.site/sitemap.xml)

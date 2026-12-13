@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WCXVB1WXF"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7WCXVB1WXF');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schema.org JSON-LD Markup Guide &amp; Examples (2026) | RankPulse Hub</title>
+  <meta name="description" content="Practical Schema.org JSON-LD implementation guide for Organization, BreadcrumbList, FAQPage, Article, and SoftwareApplication schemas." />
+  <link rel="canonical" href="https://rankhub.site/guides/schema-markup-json-ld-guide/" />
+  <link rel="icon" type="image/svg+xml" href="../../logo.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "RankPulse Hub", "item": "https://rankhub.site/" },
+          { "@type": "ListItem", "position": 2, "name": "Schema.org JSON-LD Guide", "item": "https://rankhub.site/guides/schema-markup-json-ld-guide/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body{margin:0;background:#070b14;color:#f8fafc;font-family:Inter,system-ui,sans-serif;line-height:1.65}
+    .wrap{max-width:900px;margin:0 auto;padding:32px 20px 64px}
+    a{color:#38bdf8;text-decoration:none} a:hover{text-decoration:underline}
+    .card{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:22px;margin:18px 0}
+    h1{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 8px} h2{color:#c7d2fe;font-size:1.18rem;margin:0 0 10px}
+    pre{background:#0b1120;border:1px solid #1e293b;border-radius:10px;padding:14px;overflow-x:auto;font-size:.84rem;color:#e2e8f0}
+    .btn{display:inline-block;background:#6366f1;color:#fff;padding:10px 16px;border-radius:9px;font-weight:700;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="https://rankhub.site/">← Back to RankPulse Hub Command Center</a></p>
+    <h1>Schema.org JSON-LD Markup Guide (2026)</h1>
+    <p style="color:#94a3b8">Structured data helps Google Rich Results and AI search engines verify your brand, tools, and FAQs.</p>
+
+    <div class="card">
+      <h2>Essential Schema Types for SaaS &amp; Tool Websites</h2>
+      <ul>
+        <li><strong>Organization:</strong> Establishes brand name, logo, founder, address (NAP), and <code>sameAs</code> profiles.</li>
+        <li><strong>SoftwareApplication:</strong> Highlights free or paid web calculators with <code>applicationCategory</code> and <code>Offer</code>.</li>
+        <li><strong>BreadcrumbList &amp; FAQPage:</strong> Improves SERP sitelinks and voice/AI answer extraction.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Copy-Paste SoftwareApplication JSON-LD Template</h2>
+      <pre>{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Your Web Tool",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}</pre>
+      <a class="btn" href="https://rankhub.site/">Generate Custom Schema in RankPulse Hub →</a>
+    </div>
+
+    <div class="card">
+      <h2>Related Guides</h2>
+      <p><a href="../geo-aeo-optimization-checklist/">GEO &amp; AEO Checklist</a> · <a href="../indexnow-instant-indexing/">IndexNow Guide</a> · <a href="../technical-seo-audit-checklist/">Technical SEO Checklist</a></p>
+    </div>
+  </div>
+</body>
+</html>
