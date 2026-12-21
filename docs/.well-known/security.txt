@@ -1,0 +1,4 @@
+Contact: https://rankhub.site/contact.html
+Expires: 2027-12-21T00:00:00.000Z
+Preferred-Languages: en, bn
+Canonical: https://rankhub.site/.well-known/security.txt
