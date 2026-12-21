@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WCXVB1WXF"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7WCXVB1WXF');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Free Website Security Checker (OWASP Checklist) | RankPulse Hub</title>
+  <meta name="description" content="Free website security checker: HTTPS ও security.txt যাচাই এবং OWASP Top 10 (2025)-ভিত্তিক 15-point guided checklist-এ live security score ও gap তালিকা পান।" />
+  <link rel="canonical" href="https://rankhub.site/security-checker.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Website Security Checker (OWASP Checklist) | RankPulse Hub" />
+  <meta property="og:description" content="HTTPS ও security.txt যাচাই এবং OWASP-ভিত্তিক guided checklist-এ আপনার ওয়েবসাইটের security score ও gap দেখুন — সম্পূর্ণ ফ্রি, browser-এই চলে।" />
+  <meta property="og:url" content="https://rankhub.site/security-checker.html" />
+  <meta property="og:site_name" content="RankPulse Hub" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Website Security Checker (OWASP Checklist) | RankPulse Hub" />
+  <meta name="twitter:description" content="HTTPS ও security.txt যাচাই এবং OWASP-ভিত্তিক guided checklist-এ live security score ও gap তালিকা — ফ্রি।" />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RankPulse Hub", "item": "https://rankhub.site/"}, {"@type": "ListItem", "position": 2, "name": "Security", "item": "https://rankhub.site/security-checker.html"}, {"@type": "ListItem", "position": 3, "name": "Website Security Checker", "item": "https://rankhub.site/security-checker.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Website Security Checker — RankPulse Hub", "url": "https://rankhub.site/security-checker.html", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free browser-based website security checker: HTTPS and security.txt checks plus a guided OWASP Top 10 (2025) checklist with a live score."}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "এই Website Security Checker কি আমার সাইট hack করে পরীক্ষা করে?", "acceptedAnswer": {"@type": "Answer", "text": "না। এটি কোনো আক্রমণ বা penetration test করে না। এটি শুধু HTTPS যাচাই করে, /.well-known/security.txt আছে কি না browser থেকে দেখার চেষ্টা করে, এবং OWASP Top 10 (2025)-ভিত্তিক একটি guided checklist-এ আপনার উত্তর থেকে score দেয়।"}}, {"@type": "Question", "name": "Browser থেকে security header কেন দেখা যায় না?", "acceptedAnswer": {"@type": "Answer", "text": "অন্য ওয়েবসাইটের response header browser-এর CORS নিয়মের কারণে এই page থেকে পড়া যায় না। তাই CSP, HSTS-এর মতো header এই tool সরাসরি যাচাই করতে পারে না — সেগুলো checklist-এ নিজে উত্তর দিতে হয়, অথবা full audit-এ server-side থেকে যাচাই করা হয়।"}}, {"@type": "Question", "name": "Score কীভাবে হিসাব হয়?", "acceptedAnswer": {"@type": "Answer", "text": "15টি প্রশ্নের প্রতিটিতে ‘হ্যাঁ’ = পূর্ণ পয়েন্ট, ‘জানি না’ = অর্ধেক পয়েন্ট (যাচাই না হওয়া ঝুঁকি), ‘না’ = শূন্য। মোট থেকে শতাংশ ও grade (A–F) দেখানো হয়। এটি একটি প্রাথমিক ধারণা, নিরাপত্তার গ্যারান্টি নয়।"}}, {"@type": "Question", "name": "‘জানি না’ উত্তর দিলে কী হবে?", "acceptedAnswer": {"@type": "Answer", "text": "‘জানি না’ মানে ওই সুরক্ষা আছে কি না নিশ্চিত নন — সেটি gap হিসেবে তালিকায় দেখানো হবে, কারণ যাচাই না হওয়া সুরক্ষা ঝুঁকি হিসেবেই ধরা উচিত।"}}, {"@type": "Question", "name": "Gap গুলো ঠিক করতে কী করব?", "acceptedAnswer": {"@type": "Answer", "text": "Score ও gap-এর তালিকাসহ WhatsApp-এ আমাদের পাঠান — ‘আমরা ঠিক করে দিতে পারি’ বোতামে চাপ দিলে scoreসহ বার্তা তৈরি হয়ে যাবে। Full audit-এ header, TLS, access control ও configuration server-side থেকে যাচাই করে ঠিক করে দেওয়া যায়।"}}]}
+  </script>
+  <style>
+    body{margin:0;background:#070b14;color:#f8fafc;font-family:Inter,system-ui,sans-serif;line-height:1.65}
+    .wrap{max-width:900px;margin:0 auto;padding:32px 20px 64px}
+    a{color:#38bdf8;text-decoration:none} a:hover{text-decoration:underline}
+    .card{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:22px;margin:18px 0}
+    h1{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 8px} h2{color:#c7d2fe;font-size:1.18rem;margin:0 0 10px}
+    .btn{display:inline-block;background:#6366f1;color:#fff;padding:10px 16px;border-radius:9px;font-weight:700;margin-top:8px;border:none;cursor:pointer;font-size:1rem}
+    .btn-green{background:#25D366;color:#042f2e}
+    p,li{color:#cbd5e1}
+    .topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0b1120;border:1px solid #1e293b;border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:0.92rem}
+    .topnav .sep{color:#475569}
+    .topnav .active{color:#fff;font-weight:700}
+    input[type="url"]{width:100%;box-sizing:border-box;background:#0b1120;color:#fff;border:1px solid #334155;border-radius:9px;padding:12px;font-size:1rem;margin:6px 0 4px}
+    .check{border-top:1px solid #1e293b;padding:16px 0 6px}
+    .seg{display:flex;gap:8px;flex-wrap:wrap}
+    .seg label{background:#0b1120;border:1px solid #334155;border-radius:999px;padding:6px 14px;cursor:pointer;color:#cbd5e1}
+    .seg label:has(input:checked){background:rgba(99,102,241,.18);border-color:#6366f1;color:#fff;font-weight:700}
+    .seg input{accent-color:#6366f1}
+    .scorebar{height:14px;background:#0b1120;border:1px solid #1e293b;border-radius:999px;overflow:hidden}
+    .scorefill{height:100%;width:50%;background:#f59e0b;transition:width .3s}
+    .ok{color:#34d399} .bad{color:#fda4af} .warn{color:#fbbf24}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Main">
+      <a href="https://rankhub.site/">RankPulse Hub</a><span class="sep">|</span>
+      <a href="/guides/technical-seo-audit-checklist/">Guides</a><span class="sep">|</span>
+      <span class="active">🔒 Security</span><span class="sep">›</span>
+      <span class="active">Website Security Checker</span>
+    </nav>
+    <h1>Free Website Security Checker</h1>
+    <p style="color:#94a3b8">আপনার ওয়েবসাইট কতটা নিরাপদ? HTTPS ও security.txt সরাসরি যাচাই করুন, তারপর OWASP Top 10 (2025)-ভিত্তিক guided checklist-এ উত্তর দিয়ে live score ও gap-এর তালিকা পান।</p>
+    <p style="color:#94a3b8;font-size:0.9rem">Last updated: 21 December 2026 · Reviewed by S M Sihabul Islam, RankPulse Hub (rankhub.site)</p>
+    <div class="card" style="border-color:#3730a3">
+      <h2>Short answer</h2>
+      <p>এই ফ্রি tool browser থেকেই আপনার সাইটের HTTPS আছে কি না এবং <code>/.well-known/security.txt</code> আছে কি না যাচাই করার চেষ্টা করে, তারপর 15টি OWASP-ভিত্তিক প্রশ্নের উত্তরে (হ্যাঁ / না / জানি না) একটি live security score, grade ও gap-এর তালিকা দেয়। কোনো তথ্য server-এ পাঠানো হয় না — সব হিসাব আপনার browser-এই হয়।</p>
+    </div>
+
+    <div class="card">
+      <h2>ধাপ ১: আপনার ওয়েবসাইটের ঠিকানা দিন</h2>
+      <label for="siteUrl"><strong>Website URL</strong></label>
+      <input type="url" id="siteUrl" placeholder="https://example.com" autocomplete="url" inputmode="url" />
+      <button class="btn" id="runBtn" type="button">🔍 যাচাই করুন (Check)</button>
+      <div id="autoResults" aria-live="polite" style="margin-top:14px"></div>
+      <p style="color:#94a3b8;font-size:0.9rem"><strong>সৎ সীমাবদ্ধতা:</strong> browser থেকে অন্য সাইটের security header (CSP, HSTS ইত্যাদি) দেখা যায় না — CORS নিয়ম তা আটকে দেয়। Mixed content (HTTPS page-এ HTTP ছবি/script) ও domain-এর বয়সও browser থেকে নির্ভরযোগ্যভাবে যাচাই করা যায় না। তাই এই tool একটি প্রাথমিক ধারণা দেয়, full audit নয়। সম্পূর্ণ যাচাইয়ের জন্য যোগাযোগ করুন — আমরা ঠিক করে দিতে পারি।</p>
+    </div>
+
+    <div class="card">
+      <h2>ধাপ ২: OWASP guided checklist (15টি প্রশ্ন)</h2>
+      <p>প্রতিটি প্রশ্নে <strong>হ্যাঁ</strong>, <strong>না</strong> অথবা <strong>জানি না</strong> বেছে নিন। Score সঙ্গে সঙ্গে বদলাবে। নিশ্চিত না হলে সৎভাবে ‘জানি না’ দিন — যাচাই না হওয়া সুরক্ষা gap হিসেবেই দেখানো হবে।</p>
+      <h3 style="color:#c7d2fe;margin:22px 0 6px">সংযোগ ও ব্রাউজার সুরক্ষা (Connection & browser)</h3>
+      <div class="check" data-title="HTTPS + HSTS">
+        <p style="margin:0 0 4px"><strong>1. HTTPS + HSTS</strong></p>
+        <p style="margin:0 0 4px">পুরো সাইটে HTTPS আছে এবং HTTP থেকে HTTPS-এ redirect হয়, সঙ্গে HSTS header চালু আছে?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: HTTPS না থাকলে পাসওয়ার্ড/তথ্য পথে পড়া বা বদলানো যায়।</p>
+        <div class="seg" role="radiogroup" aria-label="HTTPS + HSTS">
+          <label><input type="radio" name="q0" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q0" value="no"> না</label>
+          <label><input type="radio" name="q0" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="Security headers">
+        <p style="margin:0 0 4px"><strong>2. Security headers</strong></p>
+        <p style="margin:0 0 4px">CSP, X-Content-Type-Options, frame-ancestors/X-Frame-Options, Referrer-Policy header আছে?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: এই header গুলো clickjacking, MIME-sniffing ও অনেক XSS আক্রমণের ঝুঁকি কমায়।</p>
+        <div class="seg" role="radiogroup" aria-label="Security headers">
+          <label><input type="radio" name="q1" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q1" value="no"> না</label>
+          <label><input type="radio" name="q1" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="Cookie flags">
+        <p style="margin:0 0 4px"><strong>3. Cookie flags</strong></p>
+        <p style="margin:0 0 4px">Login/session cookie-তে Secure, HttpOnly ও SameSite flag আছে?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: Flag না থাকলে cookie চুরি বা cross-site অনুরোধে session অপব্যবহার সহজ হয়।</p>
+        <div class="seg" role="radiogroup" aria-label="Cookie flags">
+          <label><input type="radio" name="q2" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q2" value="no"> না</label>
+          <label><input type="radio" name="q2" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <h3 style="color:#c7d2fe;margin:22px 0 6px">অ্যাকাউন্ট ও প্রবেশাধিকার (Accounts & access)</h3>
+      <div class="check" data-title="MFA (two-factor)">
+        <p style="margin:0 0 4px"><strong>4. MFA (two-factor)</strong></p>
+        <p style="margin:0 0 4px">Admin ও গুরুত্বপূর্ণ অ্যাকাউন্টে MFA / two-factor authentication চালু আছে?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: পাসওয়ার্ড ফাঁস হলেও MFA অ্যাকাউন্ট দখল অনেক কঠিন করে।</p>
+        <div class="seg" role="radiogroup" aria-label="MFA (two-factor)">
+          <label><input type="radio" name="q3" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q3" value="no"> না</label>
+          <label><input type="radio" name="q3" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="Password hashing">
+        <p style="margin:0 0 4px"><strong>5. Password hashing</strong></p>
+        <p style="margin:0 0 4px">পাসওয়ার্ড bcrypt/Argon2 দিয়ে hash করা হয় (plain text বা MD5/SHA1 নয়) এবং শক্ত পাসওয়ার্ড বাধ্যতামূলক?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: Database ফাঁস হলে দুর্বল hash থেকে পাসওয়ার্ড সহজে বের করা যায়।</p>
+        <div class="seg" role="radiogroup" aria-label="Password hashing">
+          <label><input type="radio" name="q4" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q4" value="no"> না</label>
+          <label><input type="radio" name="q4" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="Access control">
+        <p style="margin:0 0 4px"><strong>6. Access control</strong></p>
+        <p style="margin:0 0 4px">প্রতিটি page/API-তে server-side-এ যাচাই হয় কে কোন তথ্য দেখতে/বদলাতে পারবে (ID বদলালেই অন্যের তথ্য আসে না)?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: OWASP-এর শীর্ষ ঝুঁকি: ভাঙা access control দিয়ে অন্য গ্রাহকের তথ্য দেখা যায়।</p>
+        <div class="seg" role="radiogroup" aria-label="Access control">
+          <label><input type="radio" name="q5" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q5" value="no"> না</label>
+          <label><input type="radio" name="q5" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="Least privilege">
+        <p style="margin:0 0 4px"><strong>7. Least privilege</strong></p>
+        <p style="margin:0 0 4px">প্রতিটি user/service শুধু দরকারি অনুমতি পায়, default admin/password বদলানো, secret/API key code-এ hardcode করা নেই?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: অতিরিক্ত অনুমতি থাকলে একটি অ্যাকাউন্ট দখলেই পুরো সিস্টেম ঝুঁকিতে পড়ে।</p>
+        <div class="seg" role="radiogroup" aria-label="Least privilege">
+          <label><input type="radio" name="q6" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q6" value="no"> না</label>
+          <label><input type="radio" name="q6" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <h3 style="color:#c7d2fe;margin:22px 0 6px">কোড ও ডেটা (Code & data)</h3>
+      <div class="check" data-title="Input validation / injection">
+        <p style="margin:0 0 4px"><strong>8. Input validation / injection</strong></p>
+        <p style="margin:0 0 4px">সব input যাচাই হয় এবং database query-তে prepared statement / parameterized query ব্যবহার হয়?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: SQL/NoSQL/command injection দিয়ে database পড়া, বদলানো বা মুছে ফেলা যায়।</p>
+        <div class="seg" role="radiogroup" aria-label="Input validation / injection">
+          <label><input type="radio" name="q7" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q7" value="no"> না</label>
+          <label><input type="radio" name="q7" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="XSS প্রতিরোধ">
+        <p style="margin:0 0 4px"><strong>9. XSS প্রতিরোধ</strong></p>
+        <p style="margin:0 0 4px">User-এর দেওয়া লেখা page-এ দেখানোর আগে encode/escape করা হয়?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: XSS দিয়ে ভিজিটরের browser-এ আক্রমণকারীর script চালানো যায়।</p>
+        <div class="seg" role="radiogroup" aria-label="XSS প্রতিরোধ">
+          <label><input type="radio" name="q8" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q8" value="no"> না</label>
+          <label><input type="radio" name="q8" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="Error handling">
+        <p style="margin:0 0 4px"><strong>10. Error handling</strong></p>
+        <p style="margin:0 0 4px">Production-এ debug mode বন্ধ এবং error-এ stack trace, SQL বা server-এর ভেতরের তথ্য দেখায় না?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: বিস্তারিত error আক্রমণকারীকে সিস্টেমের দুর্বল জায়গা চিনিয়ে দেয়।</p>
+        <div class="seg" role="radiogroup" aria-label="Error handling">
+          <label><input type="radio" name="q9" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q9" value="no"> না</label>
+          <label><input type="radio" name="q9" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <h3 style="color:#c7d2fe;margin:22px 0 6px">রক্ষণাবেক্ষণ (Maintenance)</h3>
+      <div class="check" data-title="Patch ও dependencies">
+        <p style="margin:0 0 4px"><strong>11. Patch ও dependencies</strong></p>
+        <p style="margin:0 0 4px">CMS, plugin, theme ও library নিয়মিত update হয় এবং অপ্রয়োজনীয় plugin সরানো হয়?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: পুরনো plugin/component-এর জানা দুর্বলতা সবচেয়ে সহজ আক্রমণের পথ।</p>
+        <div class="seg" role="radiogroup" aria-label="Patch ও dependencies">
+          <label><input type="radio" name="q10" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q10" value="no"> না</label>
+          <label><input type="radio" name="q10" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="Backup ও restore পরীক্ষা">
+        <p style="margin:0 0 4px"><strong>12. Backup ও restore পরীক্ষা</strong></p>
+        <p style="margin:0 0 4px">নিয়মিত backup থাকে এবং সত্যিই restore করে পরীক্ষা করা হয়েছে?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: Hack/ransomware/ভুলে ডেটা গেলে পরীক্ষিত backup-ই ফেরার একমাত্র ভরসা।</p>
+        <div class="seg" role="radiogroup" aria-label="Backup ও restore পরীক্ষা">
+          <label><input type="radio" name="q11" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q11" value="no"> না</label>
+          <label><input type="radio" name="q11" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <h3 style="color:#c7d2fe;margin:22px 0 6px">নজরদারি ও প্রতিক্রিয়া (Monitoring & response)</h3>
+      <div class="check" data-title="Logging ও monitoring">
+        <p style="margin:0 0 4px"><strong>13. Logging ও monitoring</strong></p>
+        <p style="margin:0 0 4px">Login ব্যর্থতা, admin পরিবর্তন ও error log হয় এবং অস্বাভাবিক কিছু হলে alert আসে?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: Log/alert না থাকলে আক্রমণ ঘটলেও টের পাওয়া যায় না।</p>
+        <div class="seg" role="radiogroup" aria-label="Logging ও monitoring">
+          <label><input type="radio" name="q12" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q12" value="no"> না</label>
+          <label><input type="radio" name="q12" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="Rate limiting">
+        <p style="margin:0 0 4px"><strong>14. Rate limiting</strong></p>
+        <p style="margin:0 0 4px">Login, OTP ও form-এ rate limit / lockout / CAPTCHA জাতীয় brute-force প্রতিরোধ আছে?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: সীমা না থাকলে হাজারো পাসওয়ার্ড চেষ্টা বা spam স্বয়ংক্রিয়ভাবে চলতে পারে।</p>
+        <div class="seg" role="radiogroup" aria-label="Rate limiting">
+          <label><input type="radio" name="q13" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q13" value="no"> না</label>
+          <label><input type="radio" name="q13" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+      <div class="check" data-title="Incident plan ও security.txt">
+        <p style="margin:0 0 4px"><strong>15. Incident plan ও security.txt</strong></p>
+        <p style="margin:0 0 4px">আক্রমণ হলে কে কী করবে তার পরিকল্পনা আছে এবং /.well-known/security.txt-এ যোগাযোগের ঠিকানা দেওয়া আছে?</p>
+        <p style="margin:0 0 10px;color:#94a3b8;font-size:0.9rem">কেন জরুরি: পরিকল্পনা থাকলে ক্ষতি ও downtime দুটোই কমে; security.txt থাকলে গবেষকরা দায়িত্বশীলভাবে জানাতে পারেন।</p>
+        <div class="seg" role="radiogroup" aria-label="Incident plan ও security.txt">
+          <label><input type="radio" name="q14" value="yes"> হ্যাঁ</label>
+          <label><input type="radio" name="q14" value="no"> না</label>
+          <label><input type="radio" name="q14" value="unknown" checked> জানি না</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="scoreCard">
+      <h2>আপনার Security Score</h2>
+      <p style="font-size:2rem;margin:6px 0"><strong id="scorePct">50%</strong> <span id="scoreGrade" style="font-size:1.2rem;color:#fbbf24">Grade C</span></p>
+      <div class="scorebar"><div class="scorefill" id="scoreFill"></div></div>
+      <p id="scoreNote" style="color:#94a3b8"></p>
+      <h3 style="color:#c7d2fe;margin:16px 0 4px">Gap-এর তালিকা (যা ঠিক করা দরকার)</h3>
+      <ul id="gapList"></ul>
+      <p><strong>আমরা ঠিক করে দিতে পারি।</strong> Score ও gapসহ WhatsApp-এ পাঠান, আমরা full audit করে ঠিক করে দেব।</p>
+      <a class="btn btn-green" id="ctaBtn" href="https://wa.me/8801578367800?text=Hello%2C%20I%20ran%20the%20RankHub%20Website%20Security%20Checker%20and%20want%20help%20fixing%20the%20gaps." target="_blank" rel="noopener">💬 WhatsApp-এ score পাঠান — আমরা ঠিক করে দিতে পারি</a>
+    </div>
+
+    <div class="card">
+      <h2>সাধারণ প্রশ্ন (FAQ)</h2>
+      <h3 style="color:#c7d2fe;margin:16px 0 4px">এই Website Security Checker কি আমার সাইট hack করে পরীক্ষা করে?</h3>
+      <p style="margin:0">না। এটি কোনো আক্রমণ বা penetration test করে না। এটি শুধু HTTPS যাচাই করে, /.well-known/security.txt আছে কি না browser থেকে দেখার চেষ্টা করে, এবং OWASP Top 10 (2025)-ভিত্তিক একটি guided checklist-এ আপনার উত্তর থেকে score দেয়।</p>
+      <h3 style="color:#c7d2fe;margin:16px 0 4px">Browser থেকে security header কেন দেখা যায় না?</h3>
+      <p style="margin:0">অন্য ওয়েবসাইটের response header browser-এর CORS নিয়মের কারণে এই page থেকে পড়া যায় না। তাই CSP, HSTS-এর মতো header এই tool সরাসরি যাচাই করতে পারে না — সেগুলো checklist-এ নিজে উত্তর দিতে হয়, অথবা full audit-এ server-side থেকে যাচাই করা হয়।</p>
+      <h3 style="color:#c7d2fe;margin:16px 0 4px">Score কীভাবে হিসাব হয়?</h3>
+      <p style="margin:0">15টি প্রশ্নের প্রতিটিতে ‘হ্যাঁ’ = পূর্ণ পয়েন্ট, ‘জানি না’ = অর্ধেক পয়েন্ট (যাচাই না হওয়া ঝুঁকি), ‘না’ = শূন্য। মোট থেকে শতাংশ ও grade (A–F) দেখানো হয়। এটি একটি প্রাথমিক ধারণা, নিরাপত্তার গ্যারান্টি নয়।</p>
+      <h3 style="color:#c7d2fe;margin:16px 0 4px">‘জানি না’ উত্তর দিলে কী হবে?</h3>
+      <p style="margin:0">‘জানি না’ মানে ওই সুরক্ষা আছে কি না নিশ্চিত নন — সেটি gap হিসেবে তালিকায় দেখানো হবে, কারণ যাচাই না হওয়া সুরক্ষা ঝুঁকি হিসেবেই ধরা উচিত।</p>
+      <h3 style="color:#c7d2fe;margin:16px 0 4px">Gap গুলো ঠিক করতে কী করব?</h3>
+      <p style="margin:0">Score ও gap-এর তালিকাসহ WhatsApp-এ আমাদের পাঠান — ‘আমরা ঠিক করে দিতে পারি’ বোতামে চাপ দিলে scoreসহ বার্তা তৈরি হয়ে যাবে। Full audit-এ header, TLS, access control ও configuration server-side থেকে যাচাই করে ঠিক করে দেওয়া যায়।</p>
+    </div>
+
+    <div class="card">
+      <h2>Related SEO, GEO &amp; AEO Guides</h2>
+      <ul>
+        <li><a href="/guides/technical-seo-audit-checklist/">Technical SEO Audit Checklist (2026)</a></li>
+        <li><a href="/guides/geo-aeo-optimization-checklist/">GEO &amp; AEO Optimization Checklist (2026)</a></li>
+        <li><a href="/guides/schema-markup-json-ld-guide/">Schema.org JSON-LD Markup Guide</a></li>
+        <li><a href="/guides/indexnow-instant-indexing/">IndexNow &amp; Instant Indexing Guide</a></li>
+        <li><a href="/guides/seo-outreach-crm-backlinks/">B2B Backlink Outreach &amp; Authority Playbook</a></li>
+      </ul>
+      <p>Or open the <a href="https://rankhub.site/">RankPulse Hub Command Center</a> to run the audit, schema builder and IndexNow checks on your own site.</p>
+    </div>
+    <footer style="border-top:1px solid #1e293b;margin-top:32px;padding-top:18px;color:#94a3b8;font-size:0.88rem">
+      <p><a href="/security-checker.html">🔒 Security Checker</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a> · <a href="/terms.html">Terms of Use</a></p>
+      <p>RankPulse Hub — S M Sihabul Islam, 114, Alkaran, GPO, Kotowali, Chittagong, 4000. Phone: <a href="tel:+8801578367800">+8801578-367800</a></p>
+    </footer>
+  </div>
+<a href="https://wa.me/8801578367800?text=Hello%2C%20I%20have%20a%20question%20about%20RankHub" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:9999;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg></a>
+<script>
+(function () {
+  "use strict";
+  var TOTAL = 15;
+  var siteHost = "";
+  function gradeFor(pct) {
+    if (pct >= 90) return "A";
+    if (pct >= 75) return "B";
+    if (pct >= 55) return "C";
+    if (pct >= 35) return "D";
+    return "F";
+  }
+  function collect() {
+    var yes = 0, no = 0, unknown = 0, gaps = [];
+    document.querySelectorAll(".check").forEach(function (box, i) {
+      var sel = box.querySelector('input[name="q' + i + '"]:checked');
+      var v = sel ? sel.value : "unknown";
+      var title = box.getAttribute("data-title") || ("Question " + (i + 1));
+      if (v === "yes") { yes++; }
+      else if (v === "no") { no++; gaps.push(title + " — নেই (না)"); }
+      else { unknown++; gaps.push(title + " — যাচাই হয়নি (জানি না)"); }
+    });
+    var pct = Math.round(((yes + unknown * 0.5) / TOTAL) * 100);
+    return { yes: yes, no: no, unknown: unknown, gaps: gaps, pct: pct, grade: gradeFor(pct) };
+  }
+  function render() {
+    var r = collect();
+    document.getElementById("scorePct").textContent = r.pct + "%";
+    document.getElementById("scoreGrade").textContent = "Grade " + r.grade;
+    var fill = document.getElementById("scoreFill");
+    fill.style.width = r.pct + "%";
+    fill.style.background = r.pct >= 75 ? "#10b981" : (r.pct >= 55 ? "#f59e0b" : "#f43f5e");
+    document.getElementById("scoreNote").textContent =
+      "হ্যাঁ: " + r.yes + " · না: " + r.no + " · জানি না: " + r.unknown + " (মোট " + TOTAL + "টি)। ‘জানি না’ অর্ধেক পয়েন্ট পায়, কারণ যাচাই না হওয়া সুরক্ষা ঝুঁকি। এটি প্রাথমিক ধারণা, নিরাপত্তার গ্যারান্টি নয়।";
+    var ul = document.getElementById("gapList");
+    ul.textContent = "";
+    if (r.gaps.length === 0) {
+      var li = document.createElement("li");
+      li.textContent = "কোনো gap নেই — সব প্রশ্নে ‘হ্যাঁ’। তবু full audit-এ header ও configuration যাচাই করা ভালো।";
+      ul.appendChild(li);
+    } else {
+      r.gaps.forEach(function (g) {
+        var li = document.createElement("li");
+        li.textContent = g;
+        ul.appendChild(li);
+      });
+    }
+    var msg = "আসসালামু আলাইকুম, RankHub Website Security Checker-এ আমার score " + r.pct + "% (Grade " + r.grade + ")" +
+      (siteHost ? ", ওয়েবসাইট: " + siteHost : "") +
+      ". Gap: " + (r.gaps.length ? r.gaps.join("; ") : "নেই") +
+      "। আপনারা কি ঠিক করে দিতে পারবেন?";
+    document.getElementById("ctaBtn").href = "https://wa.me/8801578367800?text=" + encodeURIComponent(msg);
+  }
+  document.querySelectorAll('.check input[type="radio"]').forEach(function (el) {
+    el.addEventListener("change", render);
+  });
+  function addResult(box, cls, text) {
+    var p = document.createElement("p");
+    p.className = cls;
+    p.style.margin = "6px 0";
+    p.textContent = text;
+    box.appendChild(p);
+  }
+  function runChecks() {
+    var box = document.getElementById("autoResults");
+    box.textContent = "";
+    var raw = document.getElementById("siteUrl").value.trim();
+    if (!raw) { addResult(box, "warn", "⚠️ আগে আপনার ওয়েবসাইটের ঠিকানা দিন, যেমন https://example.com"); return; }
+    if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
+    var url;
+    try { url = new URL(raw); } catch (e) { addResult(box, "bad", "❌ ঠিকানাটি বোঝা যায়নি — সঠিক URL দিন, যেমন https://example.com"); return; }
+    siteHost = url.hostname;
+    if (url.protocol === "https:") {
+      addResult(box, "ok", "✅ HTTPS আছে: " + url.hostname + " — সংযোগ encrypted। (HSTS header আছে কি না browser থেকে দেখা যায় না; checklist-এর ১ নম্বর প্রশ্নে উত্তর দিন।)");
+    } else {
+      addResult(box, "bad", "❌ HTTPS নেই: " + url.hostname + " HTTP ব্যবহার করছে — পাসওয়ার্ড ও তথ্য পথে পড়া/বদলানো যেতে পারে। দ্রুত HTTPS চালু করুন।");
+    }
+    if (url.username || url.password) {
+      addResult(box, "bad", "❌ URL-এর ভেতরে username/password আছে — এটি কখনো share করবেন না, password বদলে ফেলুন।");
+    }
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(url.hostname)) {
+      addResult(box, "warn", "⚠️ ঠিকানাটি domain নয়, সরাসরি IP address — সাধারণত domain নাম ও তার জন্য HTTPS certificate ব্যবহার করা উচিত।");
+    }
+    addResult(box, "warn", "ℹ️ Mixed content (HTTPS page-এ HTTP ছবি/script) ও domain-এর বয়স browser থেকে নির্ভরযোগ্যভাবে যাচাই করা যায় না — full audit-এ এগুলো যাচাই করা হয়।");
+    addResult(box, "", "⏳ security.txt যাচাই করা হচ্ছে…");
+    var secUrl = url.origin + "/.well-known/security.txt";
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    fetch(secUrl, ctrl ? { signal: ctrl.signal } : {}).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (res.ok) {
+        addResult(box, "ok", "✅ security.txt পাওয়া গেছে: " + secUrl + " — নিরাপত্তা সমস্যা জানানোর যোগাযোগের পথ আছে।");
+      } else {
+        addResult(box, "warn", "⚠️ security.txt পাওয়া যায়নি (" + secUrl + " — HTTP " + res.status + ")। একটি যোগ করা ভালো অভ্যাস।");
+      }
+      render();
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      addResult(box, "warn", "⚠️ security.txt যাচাই করা যায়নি — browser-এর CORS নিয়মে অন্য সাইটের ফাইল পড়া আটকে গেছে, অথবা ফাইলটি নেই। নিশ্চিত হতে full audit দরকার।");
+      render();
+    });
+    render();
+  }
+  document.getElementById("runBtn").addEventListener("click", runChecks);
+  document.getElementById("siteUrl").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); runChecks(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
