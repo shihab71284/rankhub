@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <script>
+      // Deferred Google tag: dataLayer/gtag config below run immediately;
+      // gtag.js itself loads on first interaction or idle (max ~3.5s).
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7WCXVB1WXF';
+          document.head.appendChild(s);
+        }
+        var events = ['scroll', 'click', 'touchstart', 'keydown'];
+        function onFirstInteraction() {
+          events.forEach(function (e) { window.removeEventListener(e, onFirstInteraction); });
+          loadGtag();
+        }
+        events.forEach(function (e) {
+          window.addEventListener(e, onFirstInteraction, { passive: true, once: true });
+        });
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(loadGtag, { timeout: 3500 });
+        } else {
+          setTimeout(loadGtag, 3500);
+        }
+        setTimeout(loadGtag, 3500);
+      })();
+    </script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7WCXVB1WXF');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Free SEO Audit Tool — Technical SEO, AI Visibility ও Competitor Check | RankPulse Hub</title>
+  <meta name="description" content="ফ্রি SEO audit tool: title/meta/canonical/OG, heading, image alt, schema, robots.txt, sitemap.xml, llms.txt, AI crawler access ও broken link যাচাই, score ও gradeসহ। AI visibility tracking, competitor তুলনা ও white-label report — সব browser-এই।" />
+  <link rel="canonical" href="https://rankhub.site/seo-audit.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free SEO Audit Tool | RankPulse Hub" />
+  <meta property="og:description" content="Technical SEO audit, AI visibility tracking, competitor তুলনা ও white-label report — ফ্রি, browser-এই চলে, কোনো তথ্য server-এ যায় না।" />
+  <meta property="og:url" content="https://rankhub.site/seo-audit.html" />
+  <meta property="og:site_name" content="RankPulse Hub" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free SEO Audit Tool | RankPulse Hub" />
+  <meta name="twitter:description" content="SEO audit score, AI crawler access, broken link, competitor তুলনা ও white-label report — ফ্রি।" />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RankPulse Hub", "item": "https://rankhub.site/"}, {"@type": "ListItem", "position": 2, "name": "SEO Audit", "item": "https://rankhub.site/seo-audit.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Free SEO Audit Tool — RankPulse Hub", "url": "https://rankhub.site/seo-audit.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free browser-based SEO audit: meta tags, headings, image alt, schema, robots.txt, sitemap.xml, llms.txt, AI crawler access, broken links, AI visibility tracking, competitor comparison and white-label reports."}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "এই SEO Audit tool কীভাবে কাজ করে?", "acceptedAnswer": {"@type": "Answer", "text": "URL দিলে tool আপনার browser থেকেই page-টি fetch করার চেষ্টা করে এবং title, meta description, canonical, Open Graph, heading, image alt, schema, robots.txt, sitemap.xml, llms.txt ও AI crawler access যাচাই করে score ও grade দেয়। কোনো তথ্য আমাদের server-এ পাঠানো হয় না।"}},
+    {"@type": "Question", "name": "কোনো সাইট fetch করা না গেলে কী হবে?", "acceptedAnswer": {"@type": "Answer", "text": "অনেক সাইট browser-এর CORS নিয়মে অন্য সাইট থেকে page পড়তে দেয় না। তখন কোনো proxy ব্যবহার না করে tool সৎভাবে জানাবে এবং Paste HTML mode দেবে — page-এর source (View Source) কপি করে বসালেই একই audit চলবে।"}},
+    {"@type": "Question", "name": "AI Visibility Tracking কি আসল API দিয়ে হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না, এটি সৎভাবে manual tracking। Tool ChatGPT, Claude, Gemini ও Perplexity-র জন্য তৈরি prompt ও deep link দেয়; আপনি উত্তর দেখে mentioned কি না, position ও cited URL লিখে রাখেন। ফলাফল আপনার browser-এর localStorage-এ থাকে এবং summary score শতাংশে দেখায়।"}},
+    {"@type": "Question", "name": "Broken link check কতটা নির্ভরযোগ্য?", "acceptedAnswer": {"@type": "Answer", "text": "যেসব link CORS অনুমতি দেয়, সেগুলোর আসল HTTP status দেখা যায় এবং 404/500 হলে broken বলে চিহ্নিত হয়। বাকিগুলো 'অজানা (unknown)' হিসেবে দেখানো হয় — browser থেকে নিশ্চিত হওয়া যায় না বলে ভুয়া 'ঠিক আছে' বলা হয় না।"}},
+    {"@type": "Question", "name": "White-label report কীভাবে পাব?", "acceptedAnswer": {"@type": "Answer", "text": "Audit চালানোর পর agency-র নাম, client-এর নাম ও তারিখ বসিয়ে Print/PDF অথবা Download HTML বোতামে পেশাদার report নিতে পারবেন। Report-এ score, সমস্যার তালিকা ও সুপারিশ থাকবে।"}},
+    {"@type": "Question", "name": "Is the SEO Audit tool free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The SEO audit, AI visibility tracker, competitor comparison and white-label report at rankhub.site/seo-audit.html are free and run entirely in your browser. No data is sent to a server and no third-party CORS proxy is used."}}
+  ]
+}
+  </script>
+  <style>
+    body{margin:0;background:#070b14;color:#f8fafc;font-family:Inter,system-ui,sans-serif;line-height:1.65}
+    .wrap{max-width:900px;margin:0 auto;padding:32px 20px 64px}
+    a{color:#38bdf8;text-decoration:none} a:hover{text-decoration:underline}
+    .card{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:22px;margin:18px 0}
+    h1{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 8px} h2{color:#c7d2fe;font-size:1.18rem;margin:0 0 10px}
+    h3{color:#c7d2fe}
+    .btn{display:inline-block;background:#6366f1;color:#fff;padding:10px 16px;border-radius:9px;font-weight:700;margin:8px 8px 0 0;border:none;cursor:pointer;font-size:1rem}
+    .btn-green{background:#25D366;color:#042f2e}
+    .btn-ghost{background:#0b1120;border:1px solid #334155;color:#cbd5e1}
+    .btn-sm{padding:6px 11px;font-size:.88rem;border-radius:7px}
+    p,li{color:#cbd5e1}
+    .topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0b1120;border:1px solid #1e293b;border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:0.92rem}
+    .topnav .sep{color:#475569}
+    .topnav .active{color:#fff;font-weight:700}
+    input[type="url"],input[type="text"],input[type="number"],input[type="date"],textarea,select{width:100%;box-sizing:border-box;background:#0b1120;color:#fff;border:1px solid #334155;border-radius:9px;padding:12px;font-size:1rem;margin:6px 0 4px;font-family:inherit}
+    textarea{min-height:110px;resize:vertical}
+    label{color:#e2e8f0}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+    .scorebar{height:14px;background:#0b1120;border:1px solid #1e293b;border-radius:999px;overflow:hidden}
+    .scorefill{height:100%;width:0;background:#f59e0b;transition:width .3s}
+    .ok{color:#34d399} .bad{color:#fda4af} .warn{color:#fbbf24} .unk{color:#94a3b8}
+    .issue{border-top:1px solid #1e293b;padding:12px 0}
+    .issue p{margin:2px 0}
+    .fix{color:#94a3b8;font-size:.92rem}
+    .badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;vertical-align:middle}
+    .b-crit{background:rgba(244,63,94,.16);color:#fda4af;border:1px solid #9f1239}
+    .b-warn{background:rgba(245,158,11,.14);color:#fbbf24;border:1px solid #92400e}
+    .b-pass{background:rgba(52,211,153,.13);color:#34d399;border:1px solid #065f46}
+    .b-unk{background:rgba(148,163,184,.13);color:#94a3b8;border:1px solid #334155}
+    table{width:100%;border-collapse:collapse;font-size:.92rem}
+    th,td{border-bottom:1px solid #1e293b;padding:8px 6px;text-align:left;color:#cbd5e1;vertical-align:top}
+    th{color:#e2e8f0}
+    .tblwrap{overflow-x:auto}
+    .msg{border:1px solid #92400e;background:rgba(245,158,11,.08);border-radius:10px;padding:12px 14px;margin-top:12px}
+    .msg-err{border-color:#9f1239;background:rgba(244,63,94,.08)}
+    code{background:#0b1120;border:1px solid #1e293b;border-radius:5px;padding:1px 5px;font-size:.88em;word-break:break-all}
+    details{margin-top:10px} summary{cursor:pointer;color:#c7d2fe;font-weight:700}
+    #reportView{display:none;background:#fff;color:#111;border-radius:10px;padding:28px;margin-top:16px}
+    #reportView p,#reportView li,#reportView td,#reportView th{color:#222}
+    #reportView th,#reportView td{border-bottom:1px solid #ddd}
+    #reportView h2,#reportView h3{color:#111}
+    @media print{
+      body{background:#fff}
+      .wrap>*{display:none !important}
+      #reportCard{display:block !important;background:#fff;border:none;padding:0;margin:0}
+      #reportCard>*{display:none !important}
+      #reportView{display:block !important;padding:0;margin:0}
+      a[aria-label="Message us on WhatsApp"]{display:none !important}
+    }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://rankhub.site/#organization",
+  "name": "RankPulse Hub",
+  "url": "https://rankhub.site/",
+  "description": "Commercial SEO, GEO and AEO command center: site audits, Schema.org JSON-LD generation, llms.txt readiness, IndexNow checks, outreach CRM and a free website security checker.",
+  "founder": {"@type": "Person", "name": "S M Sihabul Islam"},
+  "telephone": "+8801578-367800",
+  "address": {"@type": "PostalAddress", "streetAddress": "114, Alkaran, GPO, Kotowali", "addressLocality": "Chittagong", "postalCode": "4000", "addressCountry": "BD"},
+  "areaServed": {"@type": "Country", "name": "Bangladesh"},
+  "knowsAbout": ["Search engine optimization", "Generative engine optimization", "Answer engine optimization", "Schema.org JSON-LD", "IndexNow", "technical SEO audit", "AI visibility tracking"]
+}
+</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Main">
+      <a href="https://rankhub.site/">RankPulse Hub</a><span class="sep">|</span>
+      <a href="/guides/technical-seo-audit-checklist/">Guides</a><span class="sep">|</span>
+      <span class="active">🔍 SEO AUDIT</span><span class="sep">|</span>
+      <a href="/security-checker.html">🔒 SECURITY</a>
+    </nav>
+    <h1>Free SEO Audit Tool</h1>
+    <p style="color:#94a3b8">Technical SEO audit, AI visibility tracking, competitor তুলনা ও white-label report — এক পেজেই, সম্পূর্ণ ফ্রি। সব হিসাব আপনার browser-এ হয়; কোনো তথ্য server-এ বা তৃতীয় পক্ষের proxy-তে পাঠানো হয় না।</p>
+    <p style="color:#94a3b8;font-size:0.9rem">Last updated: 25 December 2026 · Reviewed by S M Sihabul Islam, RankPulse Hub (rankhub.site)</p>
+    <div class="card" style="border-color:#3730a3">
+      <h2>সংক্ষেপে উত্তর</h2>
+      <p>URL দিলে এই tool browser থেকেই page fetch করে title/meta/canonical/OG/Twitter, heading কাঠামো, image alt, schema, robots.txt, sitemap.xml, llms.txt, HTTPS, redirect, link ও AI crawler (GPTBot/ClaudeBot/PerplexityBot/Google-Extended) access যাচাই করে score, grade (A–F) ও সমস্যার তালিকা দেয়। সাইট CORS দিয়ে আটকালে Paste HTML mode-এ একই audit চলবে। সঙ্গে আছে manual AI visibility tracker, দুই সাইটের competitor তুলনা ও print/download-যোগ্য white-label report।</p>
+    </div>
+
+    <div class="card" id="auditCard">
+      <h2>১. SEO Audit — URL দিয়ে যাচাই করুন</h2>
+      <label for="auditUrl"><strong>Website / page URL</strong></label>
+      <input type="url" id="auditUrl" placeholder="https://example.com" autocomplete="url" inputmode="url" />
+      <button class="btn" id="runAuditBtn" type="button">🔍 Audit চালান</button>
+      <button class="btn btn-ghost" id="demoBtn" type="button">নিজের সাইট (rankhub.site) দিয়ে পরীক্ষা</button>
+      <div id="auditMsg" aria-live="polite"></div>
+      <details id="pasteBox">
+        <summary>Paste HTML mode — page fetch না হলে এখানে HTML বসান</summary>
+        <p style="color:#94a3b8;font-size:.92rem">ওই page-এ গিয়ে View Source (<code>view-source:https://…</code>) থেকে পুরো HTML কপি করে বসান। উপরে URL-টা দিলে robots.txt / sitemap.xml / llms.txt-ও যাচাইয়ের চেষ্টা হবে।</p>
+        <textarea id="pasteHtml" placeholder="<!DOCTYPE html> … পুরো HTML এখানে বসান" aria-label="Paste HTML"></textarea>
+        <button class="btn" id="runPasteBtn" type="button">বসানো HTML দিয়ে Audit চালান</button>
+      </details>
+      <p style="color:#94a3b8;font-size:0.9rem"><strong>সৎ সীমাবদ্ধতা:</strong> browser-এর CORS নিয়মে অনেক সাইট অন্য সাইট থেকে page পড়তে দেয় না — তখন সরাসরি fetch ব্যর্থ হবে, সেটা সাইটের দোষ নয়। আমরা কোনো public CORS proxy ব্যবহার করি না (আপনার তথ্য তৃতীয় পক্ষের হাতে যেত), তাই বিকল্প হিসেবে Paste HTML mode দেওয়া হয়েছে। Server-side বিষয় (response header, আসল redirect chain, page speed) browser থেকে পুরোপুরি দেখা যায় না — full audit-এর জন্য যোগাযোগ করুন।</p>
+      <div id="auditResult" aria-live="polite"></div>
+    </div>
+
+    <div class="card" id="competitorCard">
+      <h2>২. Competitor তুলনা — দুটি সাইট পাশাপাশি</h2>
+      <p>আপনার সাইট ও প্রতিযোগীর সাইটের URL দিন। Fetch না হলে নিচে দুটি HTML বসিয়েও তুলনা করা যাবে। একই check দুই পাশেই চলবে।</p>
+      <div class="grid2">
+        <div>
+          <label for="compUrlA"><strong>আপনার সাইট (A)</strong></label>
+          <input type="url" id="compUrlA" placeholder="https://your-site.com" inputmode="url" />
+          <details><summary>অথবা HTML বসান (A)</summary><textarea id="compHtmlA" aria-label="Competitor A HTML" placeholder="A সাইটের HTML"></textarea></details>
+        </div>
+        <div>
+          <label for="compUrlB"><strong>প্রতিযোগীর সাইট (B)</strong></label>
+          <input type="url" id="compUrlB" placeholder="https://competitor.com" inputmode="url" />
+          <details><summary>অথবা HTML বসান (B)</summary><textarea id="compHtmlB" aria-label="Competitor B HTML" placeholder="B সাইটের HTML"></textarea></details>
+        </div>
+      </div>
+      <button class="btn" id="runCompBtn" type="button">⚖️ তুলনা করুন</button>
+      <div id="compMsg" aria-live="polite"></div>
+      <div id="compResult" aria-live="polite"></div>
+    </div>
+
+    <div class="card" id="aiCard">
+      <h2>৩. AI Visibility Tracker — ChatGPT / Claude / Gemini / Perplexity</h2>
+      <p><strong>সৎভাবে বলছি: এটি manual tracking, কোনো গোপন API নয়।</strong> Brand ও প্রশ্ন (query) দিলে tool তৈরি prompt ও প্রতিটি AI-এর deep link দেবে। আপনি link খুলে উত্তর দেখুন, তারপর এখানে লিখে রাখুন — brand mentioned হয়েছে কি না, কত নম্বরে, কোন URL cite হয়েছে। ফলাফল আপনার browser-এই (localStorage) থাকে, summary score শতাংশে দেখায়।</p>
+      <div class="grid2">
+        <div><label for="aiBrand"><strong>Brand-এর নাম</strong></label><input type="text" id="aiBrand" placeholder="যেমন: RankPulse Hub" /></div>
+        <div><label for="aiDomain"><strong>Domain (ঐচ্ছিক)</strong></label><input type="text" id="aiDomain" placeholder="যেমন: rankhub.site" /></div>
+      </div>
+      <label for="aiQueries"><strong>প্রশ্নের তালিকা — প্রতি লাইনে একটি</strong></label>
+      <textarea id="aiQueries" placeholder="বাংলাদেশে সেরা SEO agency কোনটি?&#10;চট্টগ্রামে ভালো VAT consultant কে?"></textarea>
+      <button class="btn" id="genPromptsBtn" type="button">Prompt ও link তৈরি করুন</button>
+      <div id="promptList" aria-live="polite"></div>
+      <h3 style="margin:22px 0 6px">ফলাফল লিখে রাখুন</h3>
+      <div class="grid2">
+        <div><label for="logQuery"><strong>প্রশ্ন</strong></label><input type="text" id="logQuery" placeholder="কোন প্রশ্নের উত্তর দেখলেন" /></div>
+        <div><label for="logPlatform"><strong>Platform</strong></label>
+          <select id="logPlatform"><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Perplexity</option></select></div>
+        <div><label for="logMentioned"><strong>Brand mentioned?</strong></label>
+          <select id="logMentioned"><option value="yes">হ্যাঁ — mentioned</option><option value="no">না — mentioned হয়নি</option></select></div>
+        <div><label for="logPosition"><strong>Position (কত নম্বরে, ঐচ্ছিক)</strong></label><input type="number" id="logPosition" min="1" placeholder="যেমন: 2" /></div>
+      </div>
+      <label for="logCited"><strong>Cited URL (ঐচ্ছিক)</strong></label>
+      <input type="url" id="logCited" placeholder="https://…" inputmode="url" />
+      <button class="btn" id="saveLogBtn" type="button">ফলাফল সেভ করুন</button>
+      <button class="btn btn-ghost" id="clearLogBtn" type="button">সব ফলাফল মুছুন</button>
+      <div id="aiSummary" aria-live="polite" style="margin-top:14px"></div>
+      <div class="tblwrap" id="aiLogTable"></div>
+    </div>
+
+    <div class="card" id="reportCard">
+      <h2>৪. White-Label Report — client-কে পাঠানোর মতো</h2>
+      <p>আগে উপরে একটি audit চালান, তারপর agency ও client-এর নাম বসিয়ে report তৈরি করুন। Print করলে শুধু report-টাই ছাপা হবে (PDF হিসেবেও সেভ করা যাবে), অথবা HTML ফাইল download করে পাঠাতে পারবেন।</p>
+      <div class="grid2">
+        <div><label for="repAgency"><strong>Agency-র নাম</strong></label><input type="text" id="repAgency" placeholder="আপনার agency-র নাম" /></div>
+        <div><label for="repClient"><strong>Client-এর নাম</strong></label><input type="text" id="repClient" placeholder="Client-এর নাম / সাইট" /></div>
+        <div><label for="repDate"><strong>তারিখ</strong></label><input type="date" id="repDate" /></div>
+      </div>
+      <button class="btn" id="buildReportBtn" type="button">Report তৈরি করুন</button>
+      <button class="btn btn-ghost" id="printReportBtn" type="button">🖨️ Print / PDF</button>
+      <button class="btn btn-ghost" id="downloadReportBtn" type="button">⬇️ HTML download</button>
+      <div id="reportMsg" aria-live="polite"></div>
+      <div id="reportView"></div>
+      <p style="margin-top:16px"><strong>সমস্যাগুলো আমরা ঠিক করে দিতে পারি।</strong> Scoreসহ WhatsApp-এ পাঠান, full audit ও fix করে দেব।</p>
+      <a class="btn btn-green" id="ctaBtn" href="https://wa.me/8801578367800?text=Hello%2C%20I%20ran%20the%20RankHub%20SEO%20Audit%20and%20want%20help%20fixing%20the%20issues." target="_blank" rel="noopener">💬 WhatsApp-এ score পাঠান — আমরা ঠিক করে দিতে পারি</a>
+    </div>
+
+    <div class="card">
+      <h2>সাধারণ প্রশ্ন (FAQ)</h2>
+      <h3 style="margin:16px 0 4px">এই SEO Audit tool কীভাবে কাজ করে?</h3>
+      <p style="margin:0">URL দিলে tool আপনার browser থেকেই page-টি fetch করার চেষ্টা করে এবং title, meta description, canonical, Open Graph, heading, image alt, schema, robots.txt, sitemap.xml, llms.txt ও AI crawler access যাচাই করে score ও grade দেয়। কোনো তথ্য আমাদের server-এ পাঠানো হয় না।</p>
+      <h3 style="margin:16px 0 4px">কোনো সাইট fetch করা না গেলে কী হবে?</h3>
+      <p style="margin:0">অনেক সাইট browser-এর CORS নিয়মে অন্য সাইট থেকে page পড়তে দেয় না। তখন কোনো proxy ব্যবহার না করে tool সৎভাবে জানাবে এবং Paste HTML mode দেবে — page-এর source (View Source) কপি করে বসালেই একই audit চলবে।</p>
+      <h3 style="margin:16px 0 4px">AI Visibility Tracking কি আসল API দিয়ে হয়?</h3>
+      <p style="margin:0">না, এটি সৎভাবে manual tracking। Tool ChatGPT, Claude, Gemini ও Perplexity-র জন্য তৈরি prompt ও deep link দেয়; আপনি উত্তর দেখে mentioned কি না, position ও cited URL লিখে রাখেন। ফলাফল আপনার browser-এর localStorage-এ থাকে এবং summary score শতাংশে দেখায়।</p>
+      <h3 style="margin:16px 0 4px">Broken link check কতটা নির্ভরযোগ্য?</h3>
+      <p style="margin:0">যেসব link CORS অনুমতি দেয়, সেগুলোর আসল HTTP status দেখা যায় এবং 404/500 হলে broken বলে চিহ্নিত হয়। বাকিগুলো ‘অজানা (unknown)’ হিসেবে দেখানো হয় — browser থেকে নিশ্চিত হওয়া যায় না বলে ভুয়া ‘ঠিক আছে’ বলা হয় না।</p>
+      <h3 style="margin:16px 0 4px">White-label report কীভাবে পাব?</h3>
+      <p style="margin:0">Audit চালানোর পর agency-র নাম, client-এর নাম ও তারিখ বসিয়ে Print/PDF অথবা Download HTML বোতামে পেশাদার report নিতে পারবেন। Report-এ score, সমস্যার তালিকা ও সুপারিশ থাকবে।</p>
+      <h3 style="margin:16px 0 4px">Is the SEO Audit tool free?</h3>
+      <p style="margin:0">Yes. The SEO audit, AI visibility tracker, competitor comparison and white-label report at rankhub.site/seo-audit.html are free and run entirely in your browser. No data is sent to a server and no third-party CORS proxy is used.</p>
+    </div>
+
+    <div class="card">
+      <h2>Related SEO, GEO &amp; AEO Guides</h2>
+      <ul>
+        <li><a href="/guides/technical-seo-audit-checklist/">Technical SEO Audit Checklist (2026)</a></li>
+        <li><a href="/guides/geo-aeo-optimization-checklist/">GEO &amp; AEO Optimization Checklist (2026)</a></li>
+        <li><a href="/guides/schema-markup-json-ld-guide/">Schema.org JSON-LD Markup Guide</a></li>
+        <li><a href="/guides/indexnow-instant-indexing/">IndexNow &amp; Instant Indexing Guide</a></li>
+        <li><a href="/security-checker.html">🔒 Free Website Security Checker</a></li>
+      </ul>
+      <p>Or open the <a href="https://rankhub.site/">RankPulse Hub Command Center</a> to run the audit, schema builder and IndexNow checks on your own site.</p>
+    </div>
+    <footer style="border-top:1px solid #1e293b;margin-top:32px;padding-top:18px;color:#94a3b8;font-size:0.88rem">
+      <p><a href="/seo-audit.html">🔍 SEO Audit</a> · <a href="/security-checker.html">🔒 Security Checker</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a> · <a href="/terms.html">Terms of Use</a></p>
+      <p>RankPulse Hub — S M Sihabul Islam, 114, Alkaran, GPO, Kotowali, Chittagong, 4000. Phone: <a href="tel:+8801578367800">+8801578-367800</a></p>
+<div class="sister-sites" style="margin-top:1rem"><p><strong>আমাদের অন্যান্য সেবা / Our other services</strong></p><p><a href="https://vatx.bd">vatx.bd</a> · <a href="https://shikka.bd">shikka.bd</a> · <a href="https://psr.bd">psr.bd</a> · <a href="https://exporter.bd">exporter.bd</a> · <a href="https://taxcalculator.bd">taxcalculator.bd</a> · <a href="https://entertainment.bd">entertainment.bd</a> · <a href="https://gotax.si">gotax.si</a></p></div>
+    </footer>
+  </div>
+<a href="https://wa.me/8801578367800?text=Hello%2C%20I%20have%20a%20question%20about%20RankHub" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:9999;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg></a>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var lastAudit = null;      // {url, score, grade, checks, links}
+  var lastReportHtml = "";
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function normalizeUrl(raw) {
+    var u = String(raw || "").trim();
+    if (!u) return null;
+    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+    try { return new URL(u); } catch (e) { return null; }
+  }
+  function gradeFor(pct) {
+    if (pct >= 90) return "A";
+    if (pct >= 75) return "B";
+    if (pct >= 55) return "C";
+    if (pct >= 35) return "D";
+    return "F";
+  }
+  function fetchText(url, timeoutMs) {
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 12000) : null;
+    return fetch(url, { method: "GET", redirect: "follow", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        return res.text().then(function (text) {
+          if (timer) clearTimeout(timer);
+          return { ok: res.ok, status: res.status, redirected: res.redirected, finalUrl: res.url, text: text };
+        });
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        return { ok: false, status: 0, error: String(err && err.message || err), text: "" };
+      });
+  }
+  function fetchAux(origin) {
+    // robots.txt / sitemap.xml / llms.txt — each may fail on CORS; that is "unknown", not "missing".
+    var names = ["robots.txt", "sitemap.xml", "llms.txt"];
+    return Promise.all(names.map(function (n) {
+      return fetchText(origin + "/" + n, 9000).then(function (r) {
+        return { name: n, status: r.status, ok: r.ok && r.text.length > 0, text: r.ok ? r.text : "", reachable: r.status !== 0 };
+      });
+    })).then(function (arr) {
+      var out = {};
+      arr.forEach(function (a) { out[a.name] = a; });
+      return out;
+    });
+  }
+
+  /* ---------- robots.txt AI crawler parsing ---------- */
+  function aiBotAccess(robotsText) {
+    var bots = ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot", "ChatGPT-User"];
+    var groups = []; // {agents:[], disallowAll:bool}
+    var cur = null;
+    String(robotsText || "").split(/\r?\n/).forEach(function (line) {
+      var clean = line.replace(/#.*$/, "").trim();
+      var m = clean.match(/^user-agent\s*:\s*(.+)$/i);
+      if (m) {
+        if (!cur || cur.hasRules) { cur = { agents: [], disallowAll: false, hasRules: false }; groups.push(cur); }
+        cur.agents.push(m[1].trim().toLowerCase());
+        return;
+      }
+      var d = clean.match(/^disallow\s*:\s*(\S*)$/i);
+      if (d && cur) { cur.hasRules = true; if (d[1] === "/") cur.disallowAll = true; }
+      if (/^(allow|crawl-delay|sitemap)\s*:/i.test(clean) && cur) cur.hasRules = true;
+    });
+    var result = {};
+    bots.forEach(function (bot) {
+      var lower = bot.toLowerCase();
+      var specific = null, star = null;
+      groups.forEach(function (g) {
+        if (g.agents.indexOf(lower) !== -1) specific = g;
+        if (g.agents.indexOf("*") !== -1) star = g;
+      });
+      var g = specific || star;
+      result[bot] = g ? (g.disallowAll ? "blocked" : "allowed") : "allowed (কোনো নিয়ম নেই)";
+    });
+    return result;
+  }
+
+  /* ---------- core audit ---------- */
+  function auditHtml(html, pageUrl, aux, fetchMeta) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var checks = [];
+    function add(id, label, status, detail, fix, weight) {
+      checks.push({ id: id, label: label, status: status, detail: detail, fix: fix || "", weight: weight || 5 });
+    }
+    function meta(name, attr) {
+      var el = doc.querySelector("meta[" + (attr || "name") + '="' + name + '"]');
+      return el ? (el.getAttribute("content") || "").trim() : "";
+    }
+    var host = "";
+    try { host = pageUrl ? new URL(pageUrl).hostname : ""; } catch (e) {}
+
+    // HTTPS + redirect (observable only)
+    if (pageUrl) {
+      if (/^https:/i.test(pageUrl)) add("https", "HTTPS", "pass", "Page-টি HTTPS-এ আছে।", "", 8);
+      else add("https", "HTTPS", "critical", "Page-টি HTTP-তে — browser 'Not secure' দেখাবে, ranking-এও ক্ষতি।", "SSL certificate চালু করে পুরো সাইট HTTPS করুন এবং HTTP → HTTPS redirect দিন।", 8);
+    } else add("https", "HTTPS", "unknown", "Paste mode-এ URL দেওয়া হয়নি, তাই HTTPS যাচাই হয়নি।", "", 8);
+
+    if (fetchMeta && fetchMeta.fetched) {
+      if (fetchMeta.redirected) add("redirect", "Redirect", "warn", "URL-টি redirect হয়ে " + fetchMeta.finalUrl + " -এ গেছে। Browser থেকে redirect chain-এর ধাপ সংখ্যা দেখা যায় না।", "অপ্রয়োজনীয় redirect কমান; internal link সরাসরি final URL-এ দিন।", 4);
+      else add("redirect", "Redirect", "pass", "কোনো redirect ছাড়াই page লোড হয়েছে (HTTP " + fetchMeta.status + ")।", "", 4);
+    } else add("redirect", "Redirect", "unknown", "Paste mode / fetch হয়নি — redirect যাচাই করা যায়নি।", "", 4);
+
+    // Title
+    var title = (doc.querySelector("title") ? doc.querySelector("title").textContent : "").trim();
+    if (!title) add("title", "Title tag", "critical", "Title tag নেই — search result-এ দেখানোর মতো শিরোনাম নেই।", "প্রতি page-এ অনন্য, keyword-সহ title দিন (৩০–৬০ অক্ষর)।", 10);
+    else if (title.length < 15 || title.length > 65) add("title", "Title tag", "warn", "Title আছে (" + title.length + " অক্ষর): “" + title + "” — দৈর্ঘ্য আদর্শ নয়।", "Title ৩০–৬০ অক্ষরে রাখুন, মূল keyword শুরুতে দিন।", 10);
+    else add("title", "Title tag", "pass", "Title ঠিক আছে (" + title.length + " অক্ষর): “" + title + "”", "", 10);
+
+    // Meta description
+    var desc = meta("description");
+    if (!desc) add("metadesc", "Meta description", "critical", "Meta description নেই — Google নিজে থেকে snippet বানাবে।", "১২০–১৬০ অক্ষরের আকর্ষণীয় description লিখুন, call-to-actionসহ।", 9);
+    else if (desc.length < 70 || desc.length > 170) add("metadesc", "Meta description", "warn", "Description আছে (" + desc.length + " অক্ষর) — দৈর্ঘ্য আদর্শ নয়।", "Description ১২০–১৬০ অক্ষরে রাখুন।", 9);
+    else add("metadesc", "Meta description", "pass", "Meta description ঠিক আছে (" + desc.length + " অক্ষর)।", "", 9);
+
+    // Canonical
+    var canonEl = doc.querySelector('link[rel="canonical"]');
+    var canon = canonEl ? (canonEl.getAttribute("href") || "") : "";
+    if (!canon) add("canonical", "Canonical URL", "warn", "Canonical tag নেই — duplicate content-এর ঝুঁকি।", '<link rel="canonical"> দিয়ে page-এর মূল URL নির্দিষ্ট করুন।', 7);
+    else add("canonical", "Canonical URL", "pass", "Canonical আছে: " + canon, "", 7);
+
+    // Robots meta
+    var robotsMeta = meta("robots").toLowerCase();
+    if (/noindex/.test(robotsMeta)) add("noindex", "Indexing (robots meta)", "critical", "Page-এ noindex আছে — Google এই page index করবে না!", "ইচ্ছাকৃত না হলে noindex সরান।", 10);
+    else add("noindex", "Indexing (robots meta)", "pass", "noindex নেই — page index হওয়ার যোগ্য।", "", 10);
+
+    // Viewport / lang / charset / favicon
+    add("viewport", "Mobile viewport", meta("viewport") ? "pass" : "critical",
+      meta("viewport") ? "Viewport meta আছে — mobile-friendly-র ভিত্তি ঠিক।" : "Viewport meta নেই — mobile-এ page ছোট দেখাবে।",
+      meta("viewport") ? "" : '<meta name="viewport" content="width=device-width, initial-scale=1"> যোগ করুন।', 6);
+    var lang = doc.documentElement.getAttribute("lang") || "";
+    add("lang", "HTML lang", lang ? "pass" : "warn", lang ? "lang=\"" + lang + "\" দেওয়া আছে।" : "html tag-এ lang attribute নেই।",
+      lang ? "" : 'বাংলা page হলে <html lang="bn"> দিন।', 3);
+    var hasCharset = !!doc.querySelector("meta[charset]");
+    add("charset", "Charset", hasCharset ? "pass" : "warn", hasCharset ? "Charset ঘোষণা আছে।" : "Charset meta পাওয়া যায়নি।",
+      hasCharset ? "" : '<meta charset="UTF-8"> head-এর শুরুতে দিন।', 2);
+    var favicon = doc.querySelector('link[rel~="icon"]');
+    add("favicon", "Favicon", favicon ? "pass" : "warn", favicon ? "Favicon আছে।" : "Favicon পাওয়া যায়নি — search result ও tab-এ brand দেখাবে না।",
+      favicon ? "" : "Favicon যোগ করুন।", 2);
+
+    // OG / Twitter
+    var ogT = meta("og:title", "property"), ogD = meta("og:description", "property"), ogI = meta("og:image", "property");
+    var ogCount = [ogT, ogD, ogI].filter(Boolean).length;
+    add("og", "Open Graph (Facebook/WhatsApp share)", ogCount === 3 ? "pass" : (ogCount ? "warn" : "critical"),
+      ogCount === 3 ? "og:title, og:description, og:image — তিনটিই আছে।" : "OG tag অসম্পূর্ণ (" + ogCount + "/3) — share করলে ছবি/শিরোনাম ঠিকমতো আসবে না।",
+      ogCount === 3 ? "" : "og:title, og:description ও og:image (1200×630) যোগ করুন।", 6);
+    var tw = meta("twitter:card");
+    add("twitter", "Twitter/X card", tw ? "pass" : "warn", tw ? "twitter:card আছে (" + tw + ")।" : "twitter:card নেই।",
+      tw ? "" : '<meta name="twitter:card" content="summary_large_image"> যোগ করুন।', 3);
+
+    // Headings
+    var h1s = doc.querySelectorAll("h1"), h2s = doc.querySelectorAll("h2");
+    if (h1s.length === 0) add("h1", "H1 heading", "critical", "H1 নেই — page-এর মূল বিষয় স্পষ্ট নয়।", "একটি H1 দিন, মূল keywordসহ।", 8);
+    else if (h1s.length > 1) add("h1", "H1 heading", "warn", h1s.length + "টি H1 আছে — সাধারণত একটি H1-ই ভালো।", "একটি প্রধান H1 রেখে বাকিগুলো H2 করুন।", 8);
+    else add("h1", "H1 heading", "pass", "একটি H1 আছে: “" + h1s[0].textContent.trim().slice(0, 90) + "”", "", 8);
+    var levels = Array.prototype.map.call(doc.querySelectorAll("h1,h2,h3,h4,h5,h6"), function (h) { return parseInt(h.tagName.slice(1), 10); });
+    var skip = false;
+    for (var i = 1; i < levels.length; i++) if (levels[i] - levels[i - 1] > 1) skip = true;
+    add("headings", "Heading কাঠামো", (h2s.length && !skip) ? "pass" : "warn",
+      "H2 আছে " + h2s.length + "টি" + (skip ? "; heading level লাফ দিয়েছে (যেমন H2-এর পর সরাসরি H4)।" : "; level ক্রম ঠিক আছে।"),
+      (h2s.length && !skip) ? "" : "H1 → H2 → H3 ক্রমে সাজান, বিষয় অনুযায়ী H2 ভাগ করুন।", 5);
+
+    // Images
+    var imgs = Array.prototype.slice.call(doc.querySelectorAll("img"));
+    var noAlt = imgs.filter(function (im) { return !(im.getAttribute("alt") || "").trim(); });
+    if (!imgs.length) add("alt", "Image alt text", "warn", "Page-এ কোনো <img> পাওয়া যায়নি।", "প্রাসঙ্গিক ছবি ও alt text যোগ করুন।", 6);
+    else if (!noAlt.length) add("alt", "Image alt text", "pass", imgs.length + "টি ছবির সবকটিতেই alt text আছে।", "", 6);
+    else add("alt", "Image alt text", noAlt.length / imgs.length > 0.5 ? "critical" : "warn",
+      imgs.length + "টি ছবির মধ্যে " + noAlt.length + "টিতে alt text নেই (" + Math.round((imgs.length - noAlt.length) / imgs.length * 100) + "% coverage)।",
+      "প্রতিটি ছবিতে বর্ণনামূলক alt text দিন — accessibility ও image search দুটোতেই লাভ।", 6);
+
+    // Schema JSON-LD
+    var types = [];
+    Array.prototype.forEach.call(doc.querySelectorAll('script[type="application/ld+json"]'), function (s) {
+      try {
+        var data = JSON.parse(s.textContent);
+        (function walk(o) {
+          if (Array.isArray(o)) return o.forEach(walk);
+          if (o && typeof o === "object") {
+            if (o["@type"]) types.push(String(o["@type"]));
+            Object.keys(o).forEach(function (k) { walk(o[k]); });
+          }
+        })(data);
+      } catch (e) { types.push("(ভাঙা JSON-LD)"); }
+    });
+    var uniqTypes = types.filter(function (t, idx) { return types.indexOf(t) === idx; });
+    if (!uniqTypes.length) add("schema", "Schema (JSON-LD)", "critical", "কোনো JSON-LD schema নেই — rich result ও AI citation-এর সুযোগ হারাচ্ছেন।", "Organization/WebSite ও page অনুযায়ী FAQPage/Article/Product schema যোগ করুন।", 8);
+    else add("schema", "Schema (JSON-LD)", "pass", "Schema আছে: " + uniqTypes.join(", ") + "।", "", 8);
+
+    // Word count + answer/FAQ presence
+    var clone = doc.body ? doc.body.cloneNode(true) : null;
+    var text = "";
+    if (clone) {
+      Array.prototype.forEach.call(clone.querySelectorAll("script,style,noscript"), function (n) { n.remove(); });
+      text = clone.textContent.replace(/\s+/g, " ").trim();
+    }
+    var words = text ? text.split(/\s+/).length : 0;
+    add("words", "Content-এর পরিমাণ", words >= 600 ? "pass" : (words >= 300 ? "warn" : "critical"),
+      "আনুমানিক " + words + " শব্দের content পাওয়া গেছে।",
+      words >= 600 ? "" : "বিষয়টি গভীরভাবে ব্যাখ্যা করে অন্তত ৬০০+ শব্দের উপকারী content লিখুন।", 6);
+    var hasAnswer = /সংক্ষেপে উত্তর|short answer/i.test(text);
+    var hasFaq = /FAQPage/.test(uniqTypes.join(",")) || /সাধারণ প্রশ্ন|frequently asked|\bFAQ\b/i.test(text);
+    add("answer", "সংক্ষেপে উত্তর / FAQ (AEO)", (hasAnswer && hasFaq) ? "pass" : ((hasAnswer || hasFaq) ? "warn" : "warn"),
+      (hasAnswer ? "‘সংক্ষেপে উত্তর’ block আছে। " : "‘সংক্ষেপে উত্তর’ block পাওয়া যায়নি। ") + (hasFaq ? "FAQ অংশ/schema আছে।" : "FAQ অংশ পাওয়া যায়নি।"),
+      (hasAnswer && hasFaq) ? "" : "Page-এর শুরুতে ২–৩ লাইনের ‘সংক্ষেপে উত্তর’ ও শেষে FAQ (FAQPage schemaসহ) যোগ করুন — AI উত্তরে cite হওয়ার সম্ভাবনা বাড়ে।", 6);
+
+    // Links
+    var anchors = Array.prototype.slice.call(doc.querySelectorAll("a[href]"));
+    var internal = 0, external = 0, empty = 0, linkUrls = [];
+    anchors.forEach(function (a) {
+      var href = (a.getAttribute("href") || "").trim();
+      if (!href || href === "#" || /^javascript:/i.test(href)) { empty++; return; }
+      try {
+        var u = new URL(href, pageUrl || "https://example.invalid/");
+        if (!/^https?:$/.test(u.protocol)) return;
+        linkUrls.push(u.href);
+        if (host && u.hostname === host) internal++; else if (host) external++; else internal++;
+      } catch (e) {}
+    });
+    add("links", "Internal / external link", internal >= 3 ? "pass" : "warn",
+      "Internal link " + internal + "টি, external link " + external + "টি" + (empty ? ", খালি/# link " + empty + "টি।" : "।"),
+      internal >= 3 ? (empty ? "খালি/# link গুলো ঠিক করুন বা সরান।" : "") : "সম্পর্কিত page-গুলোতে internal link দিন — crawl ও ranking দুটোতেই সাহায্য করে।", 5);
+
+    // Mixed content
+    var mixed = 0;
+    if (pageUrl && /^https:/i.test(pageUrl)) {
+      Array.prototype.forEach.call(doc.querySelectorAll("img[src],script[src],link[href],iframe[src]"), function (el) {
+        var v = el.getAttribute("src") || el.getAttribute("href") || "";
+        if (/^http:\/\//i.test(v)) mixed++;
+      });
+      add("mixed", "Mixed content", mixed ? "critical" : "pass",
+        mixed ? mixed + "টি resource HTTP দিয়ে লোড হচ্ছে HTTPS page-এ — browser আটকে দিতে পারে।" : "HTTPS page-এ কোনো HTTP resource পাওয়া যায়নি।",
+        mixed ? "সব ছবি/script-এর URL https:// করুন।" : "", 5);
+    }
+
+    // Aux files: robots / sitemap / llms + AI bots
+    function auxCheck(file, id, label, weight, missingFix) {
+      var a = aux ? aux[file] : null;
+      if (!a || !a.reachable) { add(id, label, "unknown", file + " browser থেকে যাচাই করা যায়নি (CORS/network) — আছে কি না নিশ্চিত নয়।", "", weight); return null; }
+      if (a.ok) { add(id, label, "pass", file + " পাওয়া গেছে (HTTP " + a.status + ")।", "", weight); return a; }
+      add(id, label, "warn", file + " পাওয়া যায়নি (HTTP " + a.status + ")।", missingFix, weight); return a;
+    }
+    var robots = auxCheck("robots.txt", "robots", "robots.txt", 6, "Domain-এর root-এ robots.txt রাখুন এবং sitemap-এর ঠিকানা উল্লেখ করুন।");
+    var sitemap = auxCheck("sitemap.xml", "sitemap", "sitemap.xml", 6, "sitemap.xml তৈরি করে Google Search Console-এ submit করুন।");
+    if (sitemap && sitemap.ok) {
+      var urlCount = (sitemap.text.match(/<loc>/g) || []).length;
+      checks[checks.length - 1].detail += " এতে " + urlCount + "টি URL আছে।";
+    }
+    auxCheck("llms.txt", "llms", "llms.txt (AI readiness)", 4, "Root-এ llms.txt রাখুন — AI assistant-দের জন্য সাইটের সারসংক্ষেপ ও মূল page-এর তালিকা।");
+
+    if (robots && robots.ok) {
+      var access = aiBotAccess(robots.text);
+      var blocked = Object.keys(access).filter(function (b) { return access[b] === "blocked"; });
+      var detail = Object.keys(access).map(function (b) { return b + ": " + (access[b] === "blocked" ? "⛔ blocked" : "✅ allowed"); }).join(" · ");
+      add("aibots", "AI crawler access (robots.txt)", blocked.length ? "warn" : "pass",
+        detail + (blocked.length ? " — blocked crawler-রা আপনার content AI উত্তরে ব্যবহার করতে পারবে না।" : " — সব প্রধান AI crawler-এর প্রবেশ খোলা।"),
+        blocked.length ? "AI visibility চাইলে robots.txt থেকে ওই bot-গুলোর Disallow: / সরান।" : "", 7);
+    } else {
+      add("aibots", "AI crawler access (robots.txt)", "unknown", "robots.txt পড়া যায়নি, তাই GPTBot/ClaudeBot/PerplexityBot/Google-Extended blocked কি না জানা যায়নি।", "", 7);
+    }
+
+    // Score (unknown excluded)
+    var earned = 0, total = 0;
+    checks.forEach(function (c) {
+      if (c.status === "unknown") return;
+      total += c.weight;
+      earned += c.status === "pass" ? c.weight : (c.status === "warn" ? c.weight / 2 : 0);
+    });
+    var score = total ? Math.round(earned / total * 100) : 0;
+    return { url: pageUrl || "(paste mode)", score: score, grade: gradeFor(score), checks: checks,
+             links: linkUrls.filter(function (v, i, a) { return a.indexOf(v) === i; }), title: title };
+  }
+
+  function badge(status) {
+    var map = { critical: ["b-crit", "🔴 Critical"], warn: ["b-warn", "🟡 Warning"], pass: ["b-pass", "🟢 Pass"], unknown: ["b-unk", "⚪ অজানা"] };
+    var m = map[status] || map.unknown;
+    return '<span class="badge ' + m[0] + '">' + m[1] + "</span>";
+  }
+  function renderAudit(result, container) {
+    var groups = [["critical", "🔴 Critical সমস্যা — আগে ঠিক করুন"], ["warn", "🟡 Warning — উন্নতি করা যায়"],
+                  ["pass", "🟢 Pass — ঠিক আছে"], ["unknown", "⚪ অজানা — browser থেকে যাচাই হয়নি"]];
+    var html = '<div style="margin-top:18px"><p style="font-size:2rem;margin:6px 0"><strong>' + result.score + '%</strong> ' +
+      '<span style="font-size:1.2rem" class="' + (result.score >= 75 ? "ok" : result.score >= 55 ? "warn" : "bad") + '">Grade ' + result.grade + "</span></p>" +
+      '<div class="scorebar"><div class="scorefill" style="width:' + result.score + '%;background:' +
+      (result.score >= 75 ? "#34d399" : result.score >= 55 ? "#f59e0b" : "#f43f5e") + '"></div></div>' +
+      '<p style="color:#94a3b8">Audit: <code>' + esc(result.url) + "</code> · Score শুধু যাচাই-যোগ্য check থেকে হিসাব হয়েছে; ‘অজানা’ check score-এ ধরা হয়নি।</p>";
+    groups.forEach(function (g) {
+      var items = result.checks.filter(function (c) { return c.status === g[0]; });
+      if (!items.length) return;
+      html += "<h3>" + g[1] + " (" + items.length + ")</h3>";
+      items.forEach(function (c) {
+        html += '<div class="issue"><p>' + badge(c.status) + " <strong>" + esc(c.label) + "</strong></p><p>" + esc(c.detail) + "</p>" +
+          (c.fix ? '<p class="fix">💡 ঠিক করার উপায়: ' + esc(c.fix) + "</p>" : "") + "</div>";
+      });
+    });
+    html += '<button class="btn btn-ghost" id="brokenBtn" type="button">🔗 Broken link check চালান (' +
+      Math.min(result.links.length, 30) + "টি link)</button>" +
+      '<p style="color:#94a3b8;font-size:.9rem">সর্বোচ্চ ৩০টি link যাচাই হবে। CORS অনুমতি দিলে আসল status, না দিলে সৎভাবে ‘অজানা’ দেখাবে।</p>' +
+      '<div id="brokenResult" aria-live="polite"></div></div>';
+    container.innerHTML = html;
+    var btn = $("brokenBtn");
+    if (btn) btn.addEventListener("click", function () { checkBrokenLinks(result); });
+  }
+
+  function checkBrokenLinks(result) {
+    var box = $("brokenResult");
+    var urls = result.links.slice(0, 30);
+    if (!urls.length) { box.innerHTML = "<p>যাচাই করার মতো link পাওয়া যায়নি।</p>"; return; }
+    box.innerHTML = "<p>যাচাই চলছে… (" + urls.length + "টি link)</p>";
+    var done = 0, rows = [];
+    function finish() {
+      var broken = rows.filter(function (r) { return r.state === "broken"; });
+      var ok = rows.filter(function (r) { return r.state === "ok"; });
+      var unk = rows.filter(function (r) { return r.state === "unknown"; });
+      var html = "<p><strong>ফলাফল:</strong> ✅ ঠিক আছে " + ok.length + "টি · 🔴 Broken " + broken.length +
+        "টি · ⚪ অজানা (CORS-এ আটকেছে) " + unk.length + "টি।</p>";
+      if (broken.length) {
+        html += "<h3>🔴 Broken link</h3><ul>" + broken.map(function (r) {
+          return "<li><code>" + esc(r.url) + "</code> — HTTP " + r.status + "</li>"; }).join("") + "</ul>" +
+          "<p class='fix'>💡 এই link গুলো ঠিক করুন বা সরিয়ে দিন — broken link visitor ও ranking দুটোরই ক্ষতি করে।</p>";
+        // fold definite broken links into the audit + report
+        if (!result.checks.some(function (c) { return c.id === "broken"; })) {
+          result.checks.push({ id: "broken", label: "Broken link", status: "critical",
+            detail: broken.length + "টি broken link পাওয়া গেছে: " + broken.map(function (r) { return r.url + " (HTTP " + r.status + ")"; }).join("; "),
+            fix: "Broken link গুলো ঠিক করুন, redirect দিন অথবা সরিয়ে দিন।", weight: 7 });
+          var earned = 0, total = 0;
+          result.checks.forEach(function (c) {
+            if (c.status === "unknown") return;
+            total += c.weight;
+            earned += c.status === "pass" ? c.weight : (c.status === "warn" ? c.weight / 2 : 0);
+          });
+          if (total) { result.score = Math.round(earned / total * 100); result.grade = gradeFor(result.score); }
+        }
+      }
+      if (unk.length) html += "<details><summary>⚪ অজানা link (" + unk.length + "টি) — browser থেকে নিশ্চিত হওয়া যায়নি</summary><ul>" +
+        unk.map(function (r) { return "<li><code>" + esc(r.url) + "</code></li>"; }).join("") + "</ul></details>";
+      box.innerHTML = html;
+      updateCta();
+    }
+    urls.forEach(function (u) {
+      fetch(u, { method: "HEAD", redirect: "follow" }).then(function (res) {
+        rows.push({ url: u, status: res.status, state: res.status >= 400 ? "broken" : "ok" });
+      }).catch(function () {
+        // CORS-blocked or network error: try no-cors reachability, still honestly "unknown"
+        return fetch(u, { method: "HEAD", mode: "no-cors" }).then(function () {
+          rows.push({ url: u, status: 0, state: "unknown" });
+        }).catch(function () {
+          rows.push({ url: u, status: 0, state: "unknown" });
+        });
+      }).then(function () { if (++done === urls.length) finish(); });
+    });
+  }
+
+  function updateCta() {
+    if (!lastAudit) return;
+    var crit = lastAudit.checks.filter(function (c) { return c.status === "critical"; }).map(function (c) { return c.label; });
+    var msg = "আসসালামু আলাইকুম, RankHub SEO Audit চালালাম।\nSite: " + lastAudit.url +
+      "\nScore: " + lastAudit.score + "% (Grade " + lastAudit.grade + ")" +
+      (crit.length ? "\nCritical সমস্যা: " + crit.join(", ") : "") +
+      "\nএগুলো ঠিক করতে সাহায্য চাই।";
+    $("ctaBtn").href = "https://wa.me/8801578367800?text=" + encodeURIComponent(msg);
+  }
+
+  function runAuditFromUrl(urlStr, msgBox, resultBox, isMain) {
+    var u = normalizeUrl(urlStr);
+    if (!u) { msgBox.innerHTML = '<div class="msg msg-err">সঠিক URL দিন — যেমন https://example.com</div>'; return Promise.resolve(null); }
+    msgBox.innerHTML = "<p>⏳ Fetch করা হচ্ছে: <code>" + esc(u.href) + "</code> …</p>";
+    return Promise.all([fetchText(u.href), fetchAux(u.origin)]).then(function (pair) {
+      var page = pair[0], aux = pair[1];
+      if (!page.text || page.status === 0) {
+        msgBox.innerHTML = '<div class="msg"><strong>⚠️ সরাসরি fetch করা গেল না।</strong> সম্ভবত সাইটটি browser-এর CORS নিয়মে অন্য সাইট থেকে page পড়তে দেয় না, অথবা network সমস্যা। এটি সাইটের দোষ নয়, আর আমরা কোনো তৃতীয় পক্ষের proxy-তে আপনার তথ্য পাঠাই না।<br><strong>সমাধান:</strong> ওই page-এর View Source থেকে HTML কপি করে নিচের <strong>Paste HTML mode</strong>-এ বসান — একই audit চলবে। robots.txt / sitemap.xml / llms.txt যাচাইয়ের চেষ্টা নিচে দেখানো হলো (যতটা browser অনুমতি দিয়েছে)।</div>';
+        $("pasteBox").open = true;
+        var partial = auditHtml("<html><head><title></title></head><body></body></html>", u.href, aux, { fetched: false });
+        partial.checks = partial.checks.filter(function (c) {
+          return ["https", "robots", "sitemap", "llms", "aibots"].indexOf(c.id) !== -1;
+        });
+        partial.score = 0; partial.grade = "—";
+        if (resultBox) {
+          resultBox.innerHTML = "<h3>যতটা যাচাই করা গেল (আংশিক)</h3>" + partial.checks.map(function (c) {
+            return '<div class="issue"><p>' + badge(c.status) + " <strong>" + esc(c.label) + "</strong></p><p>" + esc(c.detail) + "</p></div>";
+          }).join("");
+        }
+        return null;
+      }
+      msgBox.innerHTML = "";
+      var result = auditHtml(page.text, page.finalUrl || u.href, aux,
+        { fetched: true, status: page.status, redirected: page.redirected, finalUrl: page.finalUrl });
+      if (isMain) { lastAudit = result; updateCta(); }
+      if (resultBox) renderAudit(result, resultBox);
+      return result;
+    });
+  }
+
+  $("runAuditBtn").addEventListener("click", function () {
+    runAuditFromUrl($("auditUrl").value, $("auditMsg"), $("auditResult"), true);
+  });
+  $("demoBtn").addEventListener("click", function () {
+    $("auditUrl").value = "https://rankhub.site/seo-audit.html";
+    runAuditFromUrl($("auditUrl").value, $("auditMsg"), $("auditResult"), true);
+  });
+  $("runPasteBtn").addEventListener("click", function () {
+    var html = $("pasteHtml").value.trim();
+    if (html.length < 20) { $("auditMsg").innerHTML = '<div class="msg msg-err">আগে পুরো HTML বসান (View Source থেকে কপি করুন)।</div>'; return; }
+    var u = normalizeUrl($("auditUrl").value);
+    $("auditMsg").innerHTML = "<p>⏳ Paste করা HTML audit হচ্ছে…</p>";
+    var auxPromise = u ? fetchAux(u.origin) : Promise.resolve(null);
+    auxPromise.then(function (aux) {
+      var result = auditHtml(html, u ? u.href : "", aux, { fetched: false });
+      lastAudit = result; updateCta();
+      $("auditMsg").innerHTML = "";
+      renderAudit(result, $("auditResult"));
+    });
+  });
+
+  /* ---------- competitor ---------- */
+  function getSide(urlId, htmlId, label) {
+    var pasted = $(htmlId).value.trim();
+    var u = normalizeUrl($(urlId).value);
+    if (pasted.length >= 20) {
+      return (u ? fetchAux(u.origin) : Promise.resolve(null)).then(function (aux) {
+        return auditHtml(pasted, u ? u.href : "", aux, { fetched: false });
+      });
+    }
+    if (!u) return Promise.resolve({ error: label + ": URL অথবা HTML — যেকোনো একটি দিন।" });
+    return Promise.all([fetchText(u.href), fetchAux(u.origin)]).then(function (pair) {
+      if (!pair[0].text || pair[0].status === 0)
+        return { error: label + " (" + u.href + ") fetch করা গেল না — CORS-এ আটকেছে সম্ভবত। ওই পাশের ‘HTML বসান’ অংশে page-এর source বসিয়ে আবার চেষ্টা করুন।" };
+      return auditHtml(pair[0].text, pair[0].finalUrl || u.href, pair[1],
+        { fetched: true, status: pair[0].status, redirected: pair[0].redirected, finalUrl: pair[0].finalUrl });
+    });
+  }
+  $("runCompBtn").addEventListener("click", function () {
+    $("compMsg").innerHTML = "<p>⏳ দুটি সাইটই যাচাই হচ্ছে…</p>";
+    $("compResult").innerHTML = "";
+    Promise.all([getSide("compUrlA", "compHtmlA", "A (আপনার সাইট)"), getSide("compUrlB", "compHtmlB", "B (প্রতিযোগী)")])
+      .then(function (pair) {
+        var a = pair[0], b = pair[1];
+        var errors = [a, b].filter(function (r) { return r && r.error; });
+        if (errors.length) {
+          $("compMsg").innerHTML = errors.map(function (e) { return '<div class="msg">' + esc(e.error) + "</div>"; }).join("");
+          return;
+        }
+        $("compMsg").innerHTML = "";
+        if (!lastAudit) { lastAudit = a; updateCta(); }
+        var winner = a.score === b.score ? "দুজনেই সমান" : (a.score > b.score ? "🏆 A (আপনার সাইট) এগিয়ে" : "⚠️ B (প্রতিযোগী) এগিয়ে — নিচের লাল/হলুদ ঘরগুলো ঠিক করুন");
+        var ids = [];
+        a.checks.concat(b.checks).forEach(function (c) { if (ids.indexOf(c.id) === -1) ids.push(c.id); });
+        function cell(r, id) {
+          var c = r.checks.filter(function (x) { return x.id === id; })[0];
+          return c ? badge(c.status) : badge("unknown");
+        }
+        function labelOf(id) {
+          var c = a.checks.concat(b.checks).filter(function (x) { return x.id === id; })[0];
+          return c ? c.label : id;
+        }
+        var html = '<p style="font-size:1.25rem"><strong>A: ' + a.score + "% (Grade " + a.grade + ") · B: " + b.score +
+          "% (Grade " + b.grade + ")</strong> — " + winner + "</p>" +
+          '<p style="color:#94a3b8">A: <code>' + esc(a.url) + "</code><br>B: <code>" + esc(b.url) + "</code></p>" +
+          '<div class="tblwrap"><table><thead><tr><th>Check</th><th>A (আপনার)</th><th>B (প্রতিযোগী)</th></tr></thead><tbody>' +
+          ids.map(function (id) {
+            return "<tr><td>" + esc(labelOf(id)) + "</td><td>" + cell(a, id) + "</td><td>" + cell(b, id) + "</td></tr>";
+          }).join("") + "</tbody></table></div>";
+        $("compResult").innerHTML = html;
+      });
+  });
+
+  /* ---------- AI visibility tracker (manual, localStorage) ---------- */
+  var AI_KEY = "rankhub_ai_visibility_v1";
+  function loadAi() {
+    try { return JSON.parse(localStorage.getItem(AI_KEY)) || { brand: "", domain: "", queries: "", logs: [] }; }
+    catch (e) { return { brand: "", domain: "", queries: "", logs: [] }; }
+  }
+  function saveAi(state) { try { localStorage.setItem(AI_KEY, JSON.stringify(state)); } catch (e) {} }
+  var aiState = loadAi();
+  $("aiBrand").value = aiState.brand || "";
+  $("aiDomain").value = aiState.domain || "";
+  $("aiQueries").value = aiState.queries || "";
+
+  function renderAiLogs() {
+    var logs = aiState.logs || [];
+    if (!logs.length) {
+      $("aiSummary").innerHTML = "<p style='color:#94a3b8'>এখনো কোনো ফলাফল সেভ হয়নি। Prompt চালিয়ে উত্তর দেখে উপরে ফলাফল লিখুন।</p>";
+      $("aiLogTable").innerHTML = "";
+      return;
+    }
+    var mentioned = logs.filter(function (l) { return l.mentioned === "yes"; }).length;
+    var pct = Math.round(mentioned / logs.length * 100);
+    var platforms = ["ChatGPT", "Claude", "Gemini", "Perplexity"];
+    var perPlatform = platforms.map(function (p) {
+      var rows = logs.filter(function (l) { return l.platform === p; });
+      if (!rows.length) return p + ": —";
+      var m = rows.filter(function (l) { return l.mentioned === "yes"; }).length;
+      return p + ": " + m + "/" + rows.length + " (" + Math.round(m / rows.length * 100) + "%)";
+    }).join(" · ");
+    $("aiSummary").innerHTML = '<p style="font-size:1.4rem;margin:6px 0"><strong>AI Visibility Score: ' + pct + "%</strong> " +
+      '<span style="font-size:.95rem;color:#94a3b8">(' + mentioned + "/" + logs.length + " বার mentioned)</span></p>" +
+      '<div class="scorebar"><div class="scorefill" style="width:' + pct + '%;background:#38bdf8"></div></div>' +
+      "<p style='color:#94a3b8'>" + esc(perPlatform) + "</p>";
+    $("aiLogTable").innerHTML = "<table><thead><tr><th>তারিখ</th><th>প্রশ্ন</th><th>Platform</th><th>Mentioned</th><th>Position</th><th>Cited URL</th><th></th></tr></thead><tbody>" +
+      logs.map(function (l, i) {
+        return "<tr><td>" + esc(l.date) + "</td><td>" + esc(l.query) + "</td><td>" + esc(l.platform) + "</td><td>" +
+          (l.mentioned === "yes" ? '<span class="ok">✅ হ্যাঁ</span>' : '<span class="bad">❌ না</span>') + "</td><td>" +
+          esc(l.position || "—") + "</td><td>" + (l.cited ? '<a href="' + esc(l.cited) + '" target="_blank" rel="noopener">' + esc(l.cited) + "</a>" : "—") +
+          '</td><td><button class="btn btn-ghost btn-sm" data-del="' + i + '" type="button">মুছুন</button></td></tr>';
+      }).join("") + "</tbody></table>";
+    Array.prototype.forEach.call($("aiLogTable").querySelectorAll("[data-del]"), function (btn) {
+      btn.addEventListener("click", function () {
+        aiState.logs.splice(parseInt(btn.getAttribute("data-del"), 10), 1);
+        saveAi(aiState); renderAiLogs();
+      });
+    });
+  }
+  renderAiLogs();
+
+  $("genPromptsBtn").addEventListener("click", function () {
+    var brand = $("aiBrand").value.trim(), domain = $("aiDomain").value.trim();
+    var queries = $("aiQueries").value.split(/\r?\n/).map(function (q) { return q.trim(); }).filter(Boolean);
+    aiState.brand = brand; aiState.domain = domain; aiState.queries = $("aiQueries").value;
+    saveAi(aiState);
+    if (!queries.length) { $("promptList").innerHTML = '<div class="msg msg-err">অন্তত একটি প্রশ্ন লিখুন (প্রতি লাইনে একটি)।</div>'; return; }
+    var html = "<p style='color:#94a3b8'>প্রতিটি প্রশ্নের জন্য link খুলুন, উত্তর পড়ুন, তারপর নিচে ফলাফল লিখে রাখুন। Prompt-এ ইচ্ছা করেই brand-এর নাম দেওয়া হয়নি — যাতে বোঝা যায় AI নিজে থেকে brand-টি সুপারিশ করে কি না।</p>";
+    queries.forEach(function (q, qi) {
+      var prompt = q + "\n\nঅনুগ্রহ করে সেরা বিকল্পগুলোর নাম বলুন, কেন সেগুলো ভালো তা ব্যাখ্যা করুন এবং সূত্র (source URL) উল্লেখ করুন।";
+      var enc = encodeURIComponent(prompt);
+      html += '<div class="issue"><p><strong>' + (qi + 1) + ". " + esc(q) + "</strong></p>" +
+        '<p><a class="btn btn-sm" target="_blank" rel="noopener" href="https://chatgpt.com/?q=' + enc + '">ChatGPT-তে খুলুন</a>' +
+        '<a class="btn btn-sm" target="_blank" rel="noopener" href="https://claude.ai/new?q=' + enc + '">Claude-এ খুলুন</a>' +
+        '<a class="btn btn-sm" target="_blank" rel="noopener" href="https://www.perplexity.ai/search?q=' + enc + '">Perplexity-তে খুলুন</a>' +
+        '<a class="btn btn-sm btn-ghost" target="_blank" rel="noopener" href="https://gemini.google.com/app">Gemini খুলুন</a>' +
+        '<button class="btn btn-sm btn-ghost" type="button" data-copy="' + qi + '">Prompt কপি করুন (Gemini-র জন্য)</button>' +
+        '<button class="btn btn-sm btn-ghost" type="button" data-fill="' + qi + '">এই প্রশ্নের ফলাফল লিখুন ↓</button></p>' +
+        '<p style="color:#94a3b8;font-size:.88rem">Gemini deep link-এ prompt আগে থেকে বসে না — কপি করে paste করুন।' +
+        (brand ? " উত্তরে “" + esc(brand) + "”" + (domain ? " / " + esc(domain) : "") + " আছে কি না দেখুন।" : "") + "</p></div>";
+      queries[qi] = { q: q, prompt: prompt };
+    });
+    $("promptList").innerHTML = html;
+    Array.prototype.forEach.call($("promptList").querySelectorAll("[data-copy]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var p = queries[parseInt(btn.getAttribute("data-copy"), 10)].prompt;
+        if (navigator.clipboard) navigator.clipboard.writeText(p).then(function () { btn.textContent = "✅ কপি হয়েছে"; });
+      });
+    });
+    Array.prototype.forEach.call($("promptList").querySelectorAll("[data-fill]"), function (btn) {
+      btn.addEventListener("click", function () {
+        $("logQuery").value = queries[parseInt(btn.getAttribute("data-fill"), 10)].q;
+        $("logQuery").focus();
+      });
+    });
+  });
+
+  $("saveLogBtn").addEventListener("click", function () {
+    var q = $("logQuery").value.trim();
+    if (!q) { $("aiSummary").innerHTML = '<div class="msg msg-err">কোন প্রশ্নের ফলাফল, তা লিখুন।</div>'; return; }
+    aiState.logs = aiState.logs || [];
+    aiState.logs.unshift({
+      date: new Date().toISOString().slice(0, 10), query: q, platform: $("logPlatform").value,
+      mentioned: $("logMentioned").value, position: $("logPosition").value.trim(), cited: $("logCited").value.trim()
+    });
+    saveAi(aiState); renderAiLogs();
+    $("logPosition").value = ""; $("logCited").value = "";
+  });
+  $("clearLogBtn").addEventListener("click", function () {
+    if (!confirm("সব AI visibility ফলাফল মুছে ফেলবেন?")) return;
+    aiState.logs = []; saveAi(aiState); renderAiLogs();
+  });
+
+  /* ---------- white-label report ---------- */
+  try {
+    $("repAgency").value = localStorage.getItem("rankhub_report_agency") || "";
+  } catch (e) {}
+  $("repDate").value = new Date().toISOString().slice(0, 10);
+
+  function buildReport() {
+    if (!lastAudit) {
+      $("reportMsg").innerHTML = '<div class="msg">আগে উপরে <strong>১ নম্বর অংশে একটি audit চালান</strong> (URL বা Paste HTML) — report ওই ফলাফল দিয়েই তৈরি হবে।</div>';
+      return null;
+    }
+    var agency = $("repAgency").value.trim() || "RankPulse Hub";
+    var client = $("repClient").value.trim() || lastAudit.url;
+    var date = $("repDate").value || new Date().toISOString().slice(0, 10);
+    try { localStorage.setItem("rankhub_report_agency", agency); } catch (e) {}
+    var crit = lastAudit.checks.filter(function (c) { return c.status === "critical"; });
+    var warn = lastAudit.checks.filter(function (c) { return c.status === "warn"; });
+    var pass = lastAudit.checks.filter(function (c) { return c.status === "pass"; });
+    var unk = lastAudit.checks.filter(function (c) { return c.status === "unknown"; });
+    function rows(items) {
+      return items.map(function (c) {
+        return "<tr><td><strong>" + esc(c.label) + "</strong></td><td>" + esc(c.detail) + "</td><td>" + esc(c.fix || "—") + "</td></tr>";
+      }).join("");
+    }
+    function section(title, items) {
+      if (!items.length) return "";
+      return "<h3>" + title + " (" + items.length + ")</h3><table><thead><tr><th>বিষয়</th><th>অবস্থা</th><th>সুপারিশ</th></tr></thead><tbody>" + rows(items) + "</tbody></table>";
+    }
+    var aiLine = "";
+    if (aiState.logs && aiState.logs.length) {
+      var m = aiState.logs.filter(function (l) { return l.mentioned === "yes"; }).length;
+      aiLine = "<p><strong>AI Visibility (manual tracking):</strong> " + Math.round(m / aiState.logs.length * 100) +
+        "% (" + m + "/" + aiState.logs.length + " বার mentioned — ChatGPT/Claude/Gemini/Perplexity)।</p>";
+    }
+    var inner =
+      "<p style='color:#555;margin:0'>SEO Audit Report</p>" +
+      "<h2 style='margin:4px 0'>" + esc(agency) + "</h2>" +
+      "<p><strong>Client:</strong> " + esc(client) + "<br><strong>Website:</strong> " + esc(lastAudit.url) +
+      "<br><strong>তারিখ:</strong> " + esc(date) + "</p>" +
+      "<p style='font-size:1.6rem;margin:10px 0'><strong>SEO Score: " + lastAudit.score + "% — Grade " + lastAudit.grade + "</strong></p>" +
+      "<p>🔴 Critical: " + crit.length + "টি · 🟡 Warning: " + warn.length + "টি · 🟢 Pass: " + pass.length +
+      "টি" + (unk.length ? " · ⚪ যাচাই হয়নি: " + unk.length + "টি (browser সীমাবদ্ধতা)" : "") + "</p>" + aiLine +
+      section("🔴 Critical সমস্যা — আগে ঠিক করুন", crit) +
+      section("🟡 Warning — উন্নতির সুযোগ", warn) +
+      section("🟢 যা ঠিক আছে", pass) +
+      (unk.length ? "<h3>⚪ যাচাই হয়নি</h3><p>" + unk.map(function (c) { return esc(c.label); }).join(", ") +
+        " — browser-এর CORS সীমাবদ্ধতায় এই বিষয়গুলো server-side full audit-এ যাচাই করা হবে।</p>" : "") +
+      "<h3>পরবর্তী পদক্ষেপ</h3><ol>" +
+      (crit.length ? "<li>Critical সমস্যাগুলো (" + crit.map(function (c) { return esc(c.label); }).join(", ") + ") সবার আগে ঠিক করুন।</li>" : "") +
+      "<li>Warning গুলো ধাপে ধাপে ঠিক করে আবার audit চালিয়ে score মিলিয়ে দেখুন।</li>" +
+      "<li>AI visibility-র জন্য ‘সংক্ষেপে উত্তর’, FAQ schema ও llms.txt নিশ্চিত করুন এবং মাসে একবার AI tracker-এ ফলাফল লিখে রাখুন।</li></ol>" +
+      "<hr><p style='color:#555;font-size:.9rem'>তৈরি: " + esc(agency) + " · Powered by RankPulse Hub (rankhub.site) · " +
+      "114, Alkaran, GPO, Kotowali, Chittagong, 4000 · Phone/WhatsApp: +8801578-367800<br>" +
+      "দ্রষ্টব্য: এই report browser-ভিত্তিক প্রাথমিক audit; server-side header, speed ও crawl-এর পূর্ণ যাচাই full audit-এ হয়। কোনো tool ranking-এর গ্যারান্টি দিতে পারে না।</p>";
+    $("reportView").innerHTML = inner;
+    $("reportView").style.display = "block";
+    $("reportMsg").innerHTML = "";
+    lastReportHtml = "<!DOCTYPE html>\n<html lang=\"bn\"><head><meta charset=\"UTF-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "<title>SEO Audit Report — " + esc(client) + "</title>" +
+      "<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;line-height:1.65;color:#111}" +
+      "table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border-bottom:1px solid #ddd;padding:8px 6px;text-align:left;vertical-align:top}" +
+      "@media print{body{margin:0}}</style></head><body>" + inner + "</body></html>";
+    return lastReportHtml;
+  }
+  $("buildReportBtn").addEventListener("click", buildReport);
+  $("printReportBtn").addEventListener("click", function () {
+    if (buildReport()) window.print();
+  });
+  $("downloadReportBtn").addEventListener("click", function () {
+    var html = buildReport();
+    if (!html) return;
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "seo-audit-report.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+})();
+</script>
+</body>
+</html>
