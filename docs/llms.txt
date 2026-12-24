@@ -1,13 +1,26 @@
-# RankPulse Hub (rankhub.site)
+# RankPulse Hub
 
-> Commercial SEO, GEO (Generative Engine Optimization), and AEO Command Center for managing multi-client websites, 0-100 live audits, IndexNow submissions, Outreach CRM, and white-label client reports.
+> RankPulse Hub (rankhub.site) is a commercial SEO, GEO and AEO command center: multi-site technical SEO audits, Schema.org JSON-LD generation, llms.txt readiness checks, IndexNow instant indexing, B2B backlink outreach CRM, and a free OWASP-based website security checker.
 
-## Key pages
+Founded by S M Sihabul Islam, 114, Alkaran, GPO, Kotowali, Chittagong, 4000, Bangladesh. Phone/WhatsApp: +8801578-367800. Area served: Bangladesh (tools usable worldwide). The static edition runs in the browser with local persistence; the security checker is a guided checklist, not a penetration test, and no tool can guarantee Google rankings or AI citations.
 
-- [RankPulse Hub Dashboard](https://rankhub.site/): Interactive multi-client SEO, GEO & Schema command center.
-- [GEO & AEO Optimization Checklist (2026)](https://rankhub.site/guides/geo-aeo-optimization-checklist/): Practical guide to ranking in ChatGPT, Perplexity, and Google AI Overviews.
-- [Schema.org JSON-LD Markup Guide](https://rankhub.site/guides/schema-markup-json-ld-guide/): Organization, SoftwareApplication, BreadcrumbList, and FAQPage JSON-LD templates.
-- [IndexNow & Search Console Instant Indexing](https://rankhub.site/guides/indexnow-instant-indexing/): Speed up search engine crawling and sitemap discovery.
-- [B2B Backlink Outreach Playbook](https://rankhub.site/guides/seo-outreach-crm-backlinks/): High-trust directory and launch platform backlink strategy.
-- [Technical SEO Audit Checklist (2026)](https://rankhub.site/guides/technical-seo-audit-checklist/): URLs, H1 hierarchy, canonicals, meta tags, and internal linking.
-- [Sitemap](https://rankhub.site/sitemap.xml)
+## Main pages
+
+- [Home](https://rankhub.site/): SEO, GEO and AEO command center overview, audits, schema builder and FAQ.
+- [Free Website Security Checker](https://rankhub.site/security-checker.html): HTTPS and security.txt checks plus a guided OWASP Top 10 (2025) checklist with a live score and gap list.
+- [About](https://rankhub.site/about.html): About RankPulse Hub and its founder.
+- [Contact](https://rankhub.site/contact.html): Contact details.
+- [Privacy](https://rankhub.site/privacy.html): Privacy policy.
+- [Terms](https://rankhub.site/terms.html): Terms of use.
+
+## Guides
+
+- [Technical SEO Audit Checklist](https://rankhub.site/guides/technical-seo-audit-checklist/): URLs, heading hierarchy, canonicals, meta descriptions and internal linking.
+- [GEO & AEO Optimization Checklist](https://rankhub.site/guides/geo-aeo-optimization-checklist/): Getting found and cited by AI answer engines.
+- [Schema.org JSON-LD Guide](https://rankhub.site/guides/schema-markup-json-ld-guide/): Structured-data markup for search and AI answers.
+- [IndexNow Instant Indexing Guide](https://rankhub.site/guides/indexnow-instant-indexing/): Submitting URLs for instant indexing.
+- [SEO Outreach CRM & Backlinks](https://rankhub.site/guides/seo-outreach-crm-backlinks/): B2B outreach and authority playbook.
+
+## Sister services
+
+- [vatx.bd](https://vatx.bd), [shikka.bd](https://shikka.bd), [psr.bd](https://psr.bd), [exporter.bd](https://exporter.bd), [taxcalculator.bd](https://taxcalculator.bd), [entertainment.bd](https://entertainment.bd), [gotax.si](https://gotax.si).
