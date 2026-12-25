@@ -7,6 +7,7 @@ Founded by S M Sihabul Islam, 114, Alkaran, GPO, Kotowali, Chittagong, 4000, Ban
 ## Main pages
 
 - [Home](https://rankhub.site/): SEO, GEO and AEO command center overview, audits, schema builder and FAQ.
+- [Free SEO & Security Tools Hub](https://rankhub.site/tools.html): All free tools and guides in one place — SEO Audit Tool, Security Checker and the five SEO/GEO/AEO guides, with honest browser limits (CORS/Paste HTML, manual AI visibility tracking, guided security checklist not a penetration test).
 - [Free SEO Audit Tool](https://rankhub.site/seo-audit.html): Technical SEO audit (meta, headings, schema, robots.txt, sitemap.xml, llms.txt, AI crawler access, broken links), manual AI visibility tracking, competitor comparison and white-label reports, in Bangla.
 - [Free Website Security Checker](https://rankhub.site/security-checker.html): HTTPS and security.txt checks plus a guided OWASP Top 10 (2025) checklist with a live score and gap list.
 - [About](https://rankhub.site/about.html): About RankPulse Hub and its founder.
